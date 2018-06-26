@@ -1,0 +1,1 @@
+Here we describe the properties existing in [application.properties](https://github.com/Ericsson/eiffel-intelligence/blob/master/src/main/resources/application.properties) that must be configured for the application to run properly.
