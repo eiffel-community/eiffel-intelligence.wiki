@@ -24,7 +24,7 @@ Rules for object aggregation consist from JSON object with a defined structure i
 
 **"Type"** - Eiffel event type, which will be used to find the the matching template while creating aggregated object. Example: "EiffelConfidenceLevelModifiedEvent"
 
-**"TypeRule" **- JMESPath identifier for the location of Eiffel event type in received Eiffel event. This value is similar among the one Eiffel version. Example: "meta.type".
+**"TypeRule"**- JMESPath identifier for the location of Eiffel event type in received Eiffel event. This value is similar among the one Eiffel version. Example: "meta.type".
 
 **"IdRule"** - JMESPath identifier for the location of Eiffel event id in received Eiffel event. This value is similar among the one Eiffel version. Example: "meta.id".
 
@@ -37,6 +37,9 @@ Rules for object aggregation consist from JSON object with a defined structure i
 **"ExtractionRules"** - JSON object of JMESPath identifier(s) which will create or modify the existing data in aggregated object. For example "{confidenceLevels :[{ eventId:meta.id, time:meta.time, name:data.name, value:data.value}]}" will create JSON object "confidenceLevels" and the value of it will be array with 1 JSON element. This JSON object key will be "eventId" and value will be the result of searching for "meta.id" identifier in the received Eiffel event, for example "cfce572b-c3j4-441e-abc9-b62f48080ca2" and so on. Evaluation of specified extraction rules may be such JSON object {"confidenceLevels":[{"eventId":"f37d59a3-069e-4f4c-8cc5-a52e73501a75", "name":"readyForDelivery","time":1481875944272,"value":"SUCCESS"}]} which could be added to the root of aggregated object or to the inner structure of aggregated object depending on MergeResolverRules.
 
 **"MergeResolverRules"** - JMESPath identifier of the place where to insert the JSON object form "ExtractionRules". If MergeResolverRules is null ExtractionRules object will be inserted to the root of aggregated object. Other example is "[{NONEPATH:NONE}, {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} ]} ]" which consists from array with two fields, first is expression {NONEPATH:NONE} that should not exist in aggregated object, actually it could be any words you like. Second part is {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} that will form a new JSON object that will be inserted to the aggregated object after evaluation of "meta.id". Another example could be insertion of object obtained in "ExtractionRules" to the array element that has trigger_event_id matching the event id target field from incoming event "TEST_CASE_EXECUTION" link JSON object.
+
 **"HistoryExtractionRules"** - JSON object of JMESPath identifier(s) which will create or modify the existing data in aggregated object for internal composition, same attitude as to "ExtractionRules".
-**"HistoryPathRules"** - JMESPath identifier of the place where to insert the JSON object form "ExtractionRules" in aggregated object for internal composition, same attitude as to "MergeResolverRules".   
+
+**"HistoryPathRules"** - JMESPath identifier of the place where to insert the JSON object form "ExtractionRules" in aggregated object for internal composition, same attitude as to "MergeResolverRules". 
+  
 **"ProcessRules"** - allows modifying of aggregated object obtained after processing of previously mentioned rules. This rule will be executed in the end, right before storing the aggregated object to database, has only access to the aggregated object.
