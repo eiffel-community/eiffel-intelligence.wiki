@@ -28,7 +28,7 @@ Rules for object aggregation consist from JSON object with a defined structure i
 
 **"IdRule"** - JMESPath identifier for the location of Eiffel event id in received Eiffel event. This value is similar among the one Eiffel version. Example: "meta.id".
 
-**"StartEvent"** - denotes to start the object aggregation. If StartEvent is "YES" then it will be first processed event in the aggregation sequence. If StartEvent is "NO" then Eiffel event will wait in queue till start event did not come.
+**"StartEvent"** - denotes to start the object aggregation. If StartEvent is "YES" then it will be first processed event in the aggregation sequence. If StartEvent is "NO" then Eiffel event of this type will be used to append information to existing aggregated object. If no aggregated object exist then it will wait a certain time as defined in application's properties
 
 **"MatchIdRules"** - denotes the received event id of the object, example "%IdentifyRules_objid%"
 
