@@ -20,8 +20,8 @@ Lets do some more complicated example on Eiffel event where we need to extract t
 
 Rules for object aggregation consist from JSON object with a defined structure inside it. Key in this object is rule specification and value is JMESPath identifier. Separate rule is created for each event type that is going to take participation in creating of aggregated object. This means that if you want to create your aggregated object from 3 event types and all rest event types discard, you will need 3 set of rules. Each rule might contain some of these keys, that have not null or empty values. Explicit list of rule keys are bellow:
 
-    * "TemplateName" - used for specifying a template group, any string you like to name your template
-    * "Type" - Eiffel event type, which will be used to find the the matching template while creating aggregated object. Example: "EiffelConfidenceLevelModifiedEvent"
+**"TemplateName"** - used for specifying a template group, any string you like to name your template
+**"Type"** - Eiffel event type, which will be used to find the the matching template while creating aggregated object. Example: "EiffelConfidenceLevelModifiedEvent"
     * "TypeRule" - JMESPath identifier for the location of Eiffel event type in received Eiffel event. This value is similar among the one Eiffel version. Example: "meta.type".
     * "IdRule" - JMESPath identifier for the location of Eiffel event id in received Eiffel event. This value is similar among the one Eiffel version. Example: "meta.id".
     * "StartEvent" - denotes to start the object aggregation. If StartEvent is "YES" then it will be first processed event in the aggregation sequence. If StartEvent is "NO" then Eiffel event will wait in queue till start event did not come.
