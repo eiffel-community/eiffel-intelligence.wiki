@@ -6,3 +6,6 @@ Eiffel Intelligence uses a set of rules to define what information will be extra
 
 Eiffel intelligence uses subscriptions to notify interested parties when several evens have occurred with desired content in each event aggregated in an aggregated object. Every time an aggregated object is updated we check whether any subscription is fulfilled by the current state of the aggregated object. 
 
+## Aggregated object
+
+Term "Aggregated object" in Eiffel syntax means composition of several Eiffel events into one big JSON object using a special rule mechanism. The main purpose for aggregated object is to create customizable JSON document which could be used later used for visualization and better tracing using different visual engines (VE). Inside the rule mechanism the JMESPath is used for selecting the needed data from Eiffel event and inserting it.
