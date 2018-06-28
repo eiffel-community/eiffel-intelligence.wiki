@@ -8,5 +8,5 @@ Menu
 
 [**MergeResolverRules**](Rules.md)
 
-[**Running Eiffel Intelligence**](Running Eiffel Intelligence.md)
+[**Running Eiffel Intelligence**](Running-Eiffel-Intelligence.md)
 
