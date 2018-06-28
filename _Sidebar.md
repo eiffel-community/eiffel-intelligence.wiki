@@ -1,12 +1,12 @@
 Menu
 
-[**Home**](Home.md)
+[**Home**](https://github.com/Ericsson/eiffel-intelligence/wiki)
 
-[**Configuration**](Configuration.md)
+[**Configuration**](https://github.com/Ericsson/eiffel-intelligence/wiki/Configuration)
 
-[**Rules**](Rules.md)
+[**Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/Rules)
 
-[**MergeResolverRules**](Rules.md)
+[**MergeResolverRules**](https://github.com/Ericsson/eiffel-intelligence/wiki/MergeResolverRules)
 
-[**Running Eiffel Intelligence**](Running-Eiffel-Intelligence.md)
+[**Running Eiffel Intelligence**](https://github.com/Ericsson/eiffel-intelligence/wiki/Running-Eiffel-Intelligence)
 
