@@ -1,3 +1,3 @@
-sed
+Menu
 
-[Rules](rules.md)
+[Rules](Rules.md)
