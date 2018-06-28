@@ -1,5 +1,5 @@
 Menu
 
-[Home](Home.md)
+[**Home**](Home.md)
 
-[Rules](Rules.md)
+[**Rules**](Rules.md)
