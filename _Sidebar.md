@@ -10,3 +10,5 @@ Menu
 
 [**Running Eiffel Intelligence**](https://github.com/Ericsson/eiffel-intelligence/wiki/Running-Eiffel-Intelligence)
 
+[**Subscriptions**](https://github.com/Ericsson/eiffel-intelligence/wiki/Subscriptions)
+
