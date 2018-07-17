@@ -95,7 +95,7 @@ Evaluation of specified extraction rules on the received Eiffel event may be the
      ]
     } 
 
-which could be added to the root of aggregated object or to the inner structure of aggregated object depending on MergeResolverRules.
+which could be added to the root of aggregated object or to the inner structure of aggregated object depending on **_MergeResolverRules_**.
 
 **MergeResolverRules** - This is a JSON object describing the entire path or parts of the path to where the extracted content will be stored. When we try to find the location
 
