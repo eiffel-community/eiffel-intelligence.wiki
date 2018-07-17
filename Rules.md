@@ -67,4 +67,6 @@ JMESPath identifier of the place where to insert the JSON object from _"Extracti
   
 **ProcessRules** - allows modifying of aggregated object obtained after processing of previously mentioned rules. This rule will be executed in the end, right before storing the aggregated object to database, has only access to the aggregated object.
 
+## Existing rules files
+
 Currently existing rules files in Eiffel Intelligence can be found [**here.**](https://github.com/Ericsson/eiffel-intelligence/tree/master/src/main/resources)
