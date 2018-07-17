@@ -32,7 +32,7 @@ Rules for object aggregation consist of JSON object with a defined structure ins
 
 **IdentifyRules** - JMESPath identifier of ids that will be used to search for an existing aggregated object. Should produce an JSON array, for example "[meta.id]" which will return the specified field in array ["sb6e51h0-25ch-4dh7-b9sd-876g8e6kde47"]. 
 
-And other common example is 
+Another common example is 
 
     "links | [?type=='CAUSE'].target"
 
