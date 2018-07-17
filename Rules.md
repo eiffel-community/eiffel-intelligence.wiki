@@ -36,7 +36,22 @@ And other common example is
 
     "links | [?type=='CAUSE'].target"
 
- which will extract the event id from links array value of target, where "type" is equal "CAUSE". Links in an Eiffel event look like {"links": [ { "target": "f37d59a3-069e-4f4c-8cc5-a52e73501a75", "type": "CAUSE" }, { "target": "cfce572b-c3j4-441e-abc9-b62f48080ca2", "type": "ELEMENT" } ] } and applying the above links extraction rule will give ["f37d59a3-069e-4f4c-8cc5-a52e73501a75"]
+ which will extract the event id from links array value of target, where "type" is equal "CAUSE". Links in an Eiffel event look like 
+
+    {
+       "links":[
+          {
+             "target":"f37d59a3-069e-4f4c-8cc5-a52e73501a75",
+             "type":"CAUSE"
+          },
+         {
+             "target":"cfce572b-c3j4-441e-abc9-b62f48080ca2",
+             "type":"ELEMENT"
+         }
+      ]
+    }
+
+and applying the above links extraction rule will give ["f37d59a3-069e-4f4c-8cc5-a52e73501a75"]
 
 If ids of all links is needed then
    
