@@ -38,13 +38,22 @@ Rules for object aggregation consist from JSON object with a defined structure i
 
 For example 
 
-   "{confidenceLevels :[{ eventId:meta.id, time:meta.time, name:data.name, value:data.value}]}" 
+    "{confidenceLevels :[{ eventId:meta.id, time:meta.time, name:data.name, value:data.value}]}" 
 
 will create JSON object "confidenceLevels" and the value of it will be array with 1 JSON element. This JSON object key will be "eventId" and value will be the result of searching for "meta.id" identifier in the received Eiffel event, for example "cfce572b-c3j4-441e-abc9-b62f48080ca2" and so on. 
 
 Evaluation of specified extraction rules on the received Eiffel event may be the JSON object 
 
-    {"confidenceLevels":[{"eventId":"f37d59a3-069e-4f4c-8cc5-a52e73501a75", "name":"readyForDelivery","time":1481875944272,"value":"SUCCESS"}]} 
+    {
+      "confidenceLevels":[
+        {
+         "eventId":"f37d59a3-069e-4f4c-8cc5-a52e73501a75",
+         "name":"readyForDelivery",
+         "time":1481875944272,
+         "value":"SUCCESS"
+        }
+     ]
+    } 
 
 which could be added to the root of aggregated object or to the inner structure of aggregated object depending on MergeResolverRules.
 
