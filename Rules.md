@@ -18,7 +18,7 @@ Lets do some more complicated example on Eiffel event where we need to extract t
 
 ## Rule set up
 
-Rules for object aggregation consist from JSON object with a defined structure inside it. Key in this object is rule specification and value is JMESPath identifier. Separate rule is created for each event type that is going to take participation in creating of aggregated object. This means that if you want to create your aggregated object from 3 event types and all rest event types discard, you will need 3 set of rules. Each rule might contain some of these keys, that have not null or empty values. Explicit list of rule keys are bellow:
+Rules for object aggregation consist of JSON object with a defined structure inside it. Key in this object is rule specification and value is JMESPath identifier. Separate rule set is created for each event type that is going to take participation in creating of aggregated object. This means that if you want to create your aggregated object from 3 event types and all other event types to discard, you will need 3 set of rules. Each rule might contain some of these keys, that have not null or empty values. Explicit list of rule keys are bellow:
 
 **TemplateName** - used for specifying a template group, any string you like to name your template
 
@@ -66,3 +66,5 @@ JMESPath identifier of the place where to insert the JSON object from _"Extracti
 **HistoryPathRules** - JMESPath identifier of the place where to insert the JSON object form "ExtractionRules" in aggregated object for internal composition, same attitude as to "MergeResolverRules". 
   
 **ProcessRules** - allows modifying of aggregated object obtained after processing of previously mentioned rules. This rule will be executed in the end, right before storing the aggregated object to database, has only access to the aggregated object.
+
+Currently existing rules files in Eiffel Intelligence can be found [**here.**](https://github.com/Ericsson/eiffel-intelligence/tree/master/src/main/resources)
