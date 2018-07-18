@@ -47,7 +47,7 @@ and it will be appended at following location in aggregated object
 
 This location is at the root object since this event is under the start EiffelArtifactCreatedEvent.
 
-The new agggregeted object is now:
+The new aggregated object is now:
 
     {
        "fileInformation":[
@@ -135,7 +135,7 @@ The resulting aggregated object is now:
             "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",
             "name":"My composition",
             "time":2000,
-            "artifacts":[
+            **"artifacts":[**
                {
                   "fileInformation":[
                      {
