@@ -85,7 +85,86 @@ The new agggregeted object is now:
        }
     }
 
-The next event to be traversed  is an EiffelArtifactCreatedEvent that previous EiffelCompositionDefinedEvent links to.
+The next event to be traversed  is an EiffelArtifactCreatedEvent that previous EiffelCompositionDefinedEvent links to and the JSON object extracted from it with **HistoryExtractionRules** is 
+
+{
+   "id":"1100572b-c3j4-441e-abc9-b62f48080011",
+   "gav":{
+      "version":"1.33.0",
+      "artifactId":"other-system",
+      "groupId":"com.othercompany.otherproduct"
+   },
+   "fileInformation":[
+      {
+         "extension":"jar",
+         "classifier":"debug"
+      }
+   ]
+}
+
+and it will be appended at following location in aggregated object
+
+   internalComposition.compositions.0.artifacts.0
+
+artifacts.0 is given by **HistoryPathRules** for EiffelArtifactCreatedEvent and has been appended to previous path.
+
+The resulting aggregated object is now:
+
+{
+   "fileInformation":[
+      {
+         "extension":"jar",
+         "classifier":"debug"
+      },
+      {
+         "extension":"txt",
+         "classifier":"test"
+      },
+      {
+         "extension":"exe",
+         "classifier":"application"
+      }
+   ],
+   "buildCommand":null,
+   "internalComposition":{
+      "compositions":[
+         {
+            "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",
+            "name":"My composition",
+            "time":2000,
+            "artifacts":[
+               {
+                  "fileInformation":[
+                     {
+                        "extension":"jar",
+                        "classifier":"debug"
+                     }
+                  ],
+                  "id":"1100572b-c3j4-441e-abc9-b62f48080011",
+                  "gav":{
+                     "groupId":"com.othercompany.otherproduct",
+                     "artifactId":"other-system",
+                     "version":"1.33.0"
+                  }
+               }
+            ]
+         }
+      ]
+   },
+   "TemplateName":"ARTIFACT_1",
+   "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
+   "time":1481875891763,
+   "type":"EiffelArtifactCreatedEvent",
+   "gav":{
+      "groupId":"com.mycompany.myproduct",
+      "artifactId":"sub-system",
+      "version":"1.1.0"
+   }
+}
+
+
+
+
 
 
   
