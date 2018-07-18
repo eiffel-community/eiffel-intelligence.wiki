@@ -65,6 +65,8 @@ The new aggregated object is now:
           }
        ],
        "buildCommand":null,
+
+       // internalComposition is the new addition
        "internalComposition":{
           "compositions":[
              {
