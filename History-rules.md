@@ -48,7 +48,7 @@ and it will be appended at following location in aggregated object
 This location is at the root object since this event is under the start EiffelArtifactCreatedEvent.
 
 The new aggregated object is now:
-
+```javascript
     {
        "fileInformation":[
           {
@@ -85,6 +85,7 @@ The new aggregated object is now:
           "version":"1.1.0"
        }
     }
+```
 
 The next event to be traversed  is an EiffelArtifactCreatedEvent that previous EiffelCompositionDefinedEvent links to and the JSON object extracted from it with **HistoryExtractionRules** is 
 
