@@ -49,41 +49,41 @@ This location is at the root object since this event is under the start EiffelAr
 
 The new agggregeted object is now:
 
-{
-   "fileInformation":[
-      {
-         "extension":"jar",
-         "classifier":"debug"
-      },
-      {
-         "extension":"txt",
-         "classifier":"test"
-      },
-      {
-         "extension":"exe",
-         "classifier":"application"
-      }
-   ],
-   "buildCommand":null,
-   _**"internalComposition":{**_
-      _**"compositions":[**_
-         _**{**_
-            _**"eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",**_
-            _**"name":"My composition",**_
-            _**"time":2000**_
-         _**}**_
-      _**]**_
-   _**},**_
-   "TemplateName":"ARTIFACT_1",
-   "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
-   "time":1481875891763,
-   "type":"EiffelArtifactCreatedEvent",
-   "gav":{
-      "groupId":"com.mycompany.myproduct",
-      "artifactId":"sub-system",
-      "version":"1.1.0"
-   }
-}
+    {
+       "fileInformation":[
+          {
+             "extension":"jar",
+             "classifier":"debug"
+          },
+          {
+             "extension":"txt",
+             "classifier":"test"
+          },
+          {
+             "extension":"exe",
+             "classifier":"application"
+          }
+       ],
+       "buildCommand":null,
+       _**"internalComposition":{**_
+          _**"compositions":[**_
+             _**{**_
+                _**"eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",**_
+                _**"name":"My composition",**_
+                _**"time":2000**_
+             _**}**_
+          _**]**_
+       _**},**_
+       "TemplateName":"ARTIFACT_1",
+       "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
+       "time":1481875891763,
+       "type":"EiffelArtifactCreatedEvent",
+       "gav":{
+          "groupId":"com.mycompany.myproduct",
+          "artifactId":"sub-system",
+          "version":"1.1.0"
+       }
+    }
 
 The next event to be traversed  is an EiffelArtifactCreatedEvent that previous EiffelCompositionDefinedEvent links to.
 
