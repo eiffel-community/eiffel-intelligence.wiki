@@ -97,9 +97,7 @@ Evaluation of specified extraction rules on the received Eiffel event may be the
 
 which could be added to the root of aggregated object or to the inner structure of aggregated object depending on **_MergeResolverRules_**.
 
-**MergeResolverRules** - This is a JSON object describing the entire path or parts of the path to where the extracted content will be stored. When we try to find the location
-
-JMESPath identifier of the place where to insert the JSON object from _"ExtractionRules"_. If MergeResolverRules is null _"ExtractionRules"_ object will be inserted to the root of aggregated object. Other example is "[{NONEPATH:NONE}, {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} ]} ]" which consists from array with two fields, first is expression {NONEPATH:NONE} that should not exist in aggregated object, actually it could be any words you like. Second part is {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} that will form a new JSON object that will be inserted to the aggregated object after evaluation of "meta.id". Another example could be insertion of object obtained in "ExtractionRules" to the array element that has trigger_event_id matching the event id target field from incoming event "TEST_CASE_EXECUTION" link JSON object.
+**MergeResolverRules** - This is a JSON object describing the entire path or parts of the path to where the extracted content will be stored. More detailed explanation can be found [here](https://github.com/Ericsson/eiffel-intelligence/wiki/MergeResolverRules)
 
 **HistoryExtractionRules** - JSON object of JMESPath identifier(s) which will create or modify the existing data in aggregated object for internal composition, same attitude as to "ExtractionRules".
 
