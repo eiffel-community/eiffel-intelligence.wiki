@@ -167,7 +167,7 @@ The resulting aggregated object is now:
 ```
 
 > testquote
-test2
+> test2
 
 
 
