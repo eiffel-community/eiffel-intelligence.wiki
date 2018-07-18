@@ -65,15 +65,15 @@ The new agggregeted object is now:
           }
        ],
        "buildCommand":null,
-       **"internalComposition":{**
-          _**"compositions":[**_
-             _**{**_
-                _**"eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",**_
-                _**"name":"My composition",**_
-                _**"time":2000**_
-             _**}**_
-          _**]**_
-       _**},**_
+       "internalComposition":{
+          "compositions":[
+             {
+                "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",
+                "name":"My composition",
+                "time":2000
+             }
+          ]
+       },
        "TemplateName":"ARTIFACT_1",
        "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
        "time":1481875891763,
