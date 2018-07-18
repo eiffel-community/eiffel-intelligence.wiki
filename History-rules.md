@@ -112,7 +112,7 @@ and it will be appended at following location in aggregated object
 _**artifacts.0**_ is given by **HistoryPathRules** for EiffelArtifactCreatedEvent and has been appended to previous path.
 
 The resulting aggregated object is now:
-```
+```JSON
 {
    "fileInformation":[
       {
