@@ -6,5 +6,9 @@
 
 A step by step example will be presented using [artifact aggregation rules](https://github.com/Ericsson/eiffel-intelligence/blob/master/src/main/resources/ArtifactRules_new.json).
 
-Assume that an EiffelArtifactCreatedEvent is received and the upstream response looks like [this](https://github.com/Ericsson/eiffel-intelligence/blob/master/src/test/resources/upStreamResultFile.json).
+Assume that an EiffelArtifactCreatedEvent is received and the upstream response tree looks like [this](https://github.com/Ericsson/eiffel-intelligence/blob/master/src/test/resources/upStreamResultFile.json).
+
+The first event to be traversed in the tree is an EiffelCompositionDefinedEvent
+
+
   
