@@ -5,4 +5,6 @@
 **HistoryPathRules** - JMESPath identifier of the place where to insert the JSON object from "HistoryExtractionRules" in aggregated object, same as "MergeResolverRules" but it is relative to its position in the tree path returned from ER. The path for merging history data will get as long as the deep in the tree where your historical event exists.
 
 A step by step example will be presented using [artifact aggregation rules](https://github.com/Ericsson/eiffel-intelligence/blob/master/src/main/resources/ArtifactRules_new.json).
+
+Assume that an EiffelArtifactCreatedEvent is received and the upstream response looks like [this](https://github.com/Ericsson/eiffel-intelligence/blob/master/src/test/resources/upStreamResultFile.json).
   
