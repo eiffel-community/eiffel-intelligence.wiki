@@ -99,11 +99,15 @@ which could be added to the root of aggregated object or to the inner structure 
 
 **MergeResolverRules** - This is a JSON object describing the entire path or parts of the path to where the extracted content will be stored. More detailed explanation can be found [here](https://github.com/Ericsson/eiffel-intelligence/wiki/MergeResolverRules)
 
-**HistoryExtractionRules** - JSON object of JMESPath identifier(s) which will create or modify the existing data in aggregated object for internal composition, same attitude as to "ExtractionRules".
+**ProcessRules** - This rule is used to append (_only additions or modifications, no deletions, of existing content at time rule is applied_) new key value pairs in the aggregated object based on existing values in the aggregation object. For example if you have aggregated the job finished time and job started time then you can create one more value for the computed duration so that other systems do not need to compute it.
 
-**HistoryPathRules** - JMESPath identifier of the place where to insert the JSON object form "ExtractionRules" in aggregated object for internal composition, same attitude as to "MergeResolverRules". 
+**History Rules** below are used if you need to aggregated data from existing events linked upstream by received event.  An API to ER (Event Repository) that returns the historical events in right format must be configured in application.properties.
+
+**HistoryExtractionRules** - JSON object of JMESPath identifier(s) which will create or modify the existing data in aggregated object for internal composition, same as "ExtractionRules".
+
+**HistoryPathRules** - JMESPath identifier of the place where to insert the JSON object form "HistoryExtractionRules" in aggregated object for internal composition, same attitude as to "MergeResolverRules". 
   
-**ProcessRules** - This rule is used to append (_only additions,no modifications of existing content at time rule is applied_) new key value pairs in the aggregated object based on existing values in the aggregation object. For example if you have aggregated the job finished time and job started time then you can create one more value for the computed duration so that other systems do not need to compute it.
+
 
 ## Existing rules files
 
