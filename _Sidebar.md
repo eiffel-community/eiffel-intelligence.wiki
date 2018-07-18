@@ -6,7 +6,9 @@ Menu
 
 [**Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/Rules)
 
-[**MergeResolverRules**](https://github.com/Ericsson/eiffel-intelligence/wiki/MergeResolverRules)
+1. [**MergeResolverRules**](https://github.com/Ericsson/eiffel-intelligence/wiki/MergeResolverRules)
+
+2. [**History Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/History-rules)
 
 [**Running Eiffel Intelligence**](https://github.com/Ericsson/eiffel-intelligence/wiki/Running-Eiffel-Intelligence)
 
