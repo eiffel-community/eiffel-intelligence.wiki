@@ -8,7 +8,84 @@ A step by step example will be presented using [artifact aggregation rules](http
 
 Assume that an EiffelArtifactCreatedEvent is received and the upstream response tree looks like [this](https://github.com/Ericsson/eiffel-intelligence/blob/master/src/test/resources/upStreamResultFile.json).
 
-The first event to be traversed in the tree is an EiffelCompositionDefinedEvent
+The starting aggregated object is :
+
+{
+   "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
+   "type":"EiffelArtifactCreatedEvent",
+   "time":1481875891763,
+   "gav":{
+      "artifactId":"sub-system",
+      "version":"1.1.0",
+      "groupId":"com.mycompany.myproduct"
+   },
+   "fileInformation":[
+      {
+         "classifier":"debug",
+         "extension":"jar"
+      },
+      {
+         "classifier":"test",
+         "extension":"txt"
+      },
+      {
+         "classifier":"application",
+         "extension":"exe"
+      }
+   ],
+   "buildCommand":null,
+   "TemplateName":"ARTIFACT_1"
+}
+
+The first event to be traversed in the tree is an EiffelCompositionDefinedEvent and the JSON object extracted from it with **HistoryExtractionRules** is 
+
+    {"eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47","time":2000,"name":"My composition"}
+
+and it will be appended at following location in aggregated object
+
+    internalComposition.compositions.0
+
+This location is at the root object since this event is under the start EiffelArtifactCreatedEvent.
+
+The new agggregeted object is now:
+
+{
+   "fileInformation":[
+      {
+         "extension":"jar",
+         "classifier":"debug"
+      },
+      {
+         "extension":"txt",
+         "classifier":"test"
+      },
+      {
+         "extension":"exe",
+         "classifier":"application"
+      }
+   ],
+   "buildCommand":null,
+   _**"internalComposition":{**_
+      _**"compositions":[**_
+         _**{**_
+            _**"eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",**_
+            _**"name":"My composition",**_
+            _**"time":2000**_
+         _**}**_
+      _**]**_
+   _**},**_
+   "TemplateName":"ARTIFACT_1",
+   "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
+   "time":1481875891763,
+   "type":"EiffelArtifactCreatedEvent",
+   "gav":{
+      "groupId":"com.mycompany.myproduct",
+      "artifactId":"sub-system",
+      "version":"1.1.0"
+   }
+}
+
+The next event to be traversed  is an EiffelArtifactCreatedEvent that previous EiffelCompositionDefinedEvent links to.
 
 
   
