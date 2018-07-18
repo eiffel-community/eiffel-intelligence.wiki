@@ -135,7 +135,7 @@ The resulting aggregated object is now:
             "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",
             "name":"My composition",
             "time":2000,
-            **"artifacts":[**
+            "artifacts":[
                {
                   "fileInformation":[
                      {
