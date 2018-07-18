@@ -102,7 +102,6 @@ The next event to be traversed  is an EiffelArtifactCreatedEvent that previous E
       }
    ]
 }
-
 ```
 
 and it will be appended at following location in aggregated object
@@ -113,6 +112,7 @@ artifacts.0 is given by **HistoryPathRules** for EiffelArtifactCreatedEvent and 
 
 The resulting aggregated object is now:
 
+```
 {
    "fileInformation":[
       {
@@ -135,22 +135,22 @@ The resulting aggregated object is now:
             "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",
             "name":"My composition",
             "time":2000,
-            "artifacts":[
-               {
-                  "fileInformation":[
-                     {
-                        "extension":"jar",
-                        "classifier":"debug"
-                     }
-                  ],
-                  "id":"1100572b-c3j4-441e-abc9-b62f48080011",
-                  "gav":{
-                     "groupId":"com.othercompany.otherproduct",
-                     "artifactId":"other-system",
-                     "version":"1.33.0"
-                  }
-               }
-            ]
+            _**"artifacts":[**_
+               _**{**_
+                  _**"fileInformation":[**_
+                     _**{**_
+                        _**"extension":"jar",**_
+                        _**"classifier":"debug"**_
+                     _**}**_
+                  _**],**_
+                  _**"id":"1100572b-c3j4-441e-abc9-b62f48080011",**_
+                  _**"gav":{**_
+                     _**"groupId":"com.othercompany.otherproduct",**_
+                     _**"artifactId":"other-system",**_
+                     _**"version":"1.33.0"**_
+                  _**}**_
+               _**}**_
+            _**]**_
          }
       ]
    },
@@ -164,7 +164,7 @@ The resulting aggregated object is now:
       "version":"1.1.0"
    }
 }
-
+```
 
 
 
