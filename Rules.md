@@ -80,7 +80,7 @@ For example
 
     "{confidenceLevels :[{ eventId:meta.id, time:meta.time, name:data.name, value:data.value}]}" 
 
-will create JSON object "confidenceLevels" and the value of it will be array with 1 JSON element. This JSON object key will be "eventId" and value will be the result of searching for "meta.id" identifier in the received Eiffel event, for example "cfce572b-c3j4-441e-abc9-b62f48080ca2" and so on. 
+will create JSON object "confidenceLevels" and the value of it will be array with 1 JSON element. This one key in this JSON object will be "eventId" and its value will be the result of searching for "meta.id" identifier in the received Eiffel event, for example "cfce572b-c3j4-441e-abc9-b62f48080ca2" and so on. 
 
 Evaluation of specified extraction rules on the received Eiffel event may be the JSON object 
 
