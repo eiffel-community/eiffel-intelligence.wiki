@@ -10,32 +10,32 @@ Assume that an EiffelArtifactCreatedEvent is received and the upstream response 
 
 The starting aggregated object is :
 
-{
-   "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
-   "type":"EiffelArtifactCreatedEvent",
-   "time":1481875891763,
-   "gav":{
-      "artifactId":"sub-system",
-      "version":"1.1.0",
-      "groupId":"com.mycompany.myproduct"
-   },
-   "fileInformation":[
-      {
-         "classifier":"debug",
-         "extension":"jar"
-      },
-      {
-         "classifier":"test",
-         "extension":"txt"
-      },
-      {
-         "classifier":"application",
-         "extension":"exe"
-      }
-   ],
-   "buildCommand":null,
-   "TemplateName":"ARTIFACT_1"
-}
+    {
+       "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
+       "type":"EiffelArtifactCreatedEvent",
+       "time":1481875891763,
+       "gav":{
+          "artifactId":"sub-system",
+          "version":"1.1.0",
+          "groupId":"com.mycompany.myproduct"
+       },
+       "fileInformation":[
+          {
+             "classifier":"debug",
+             "extension":"jar"
+          },
+          {
+             "classifier":"test",
+             "extension":"txt"
+          },
+          {
+             "classifier":"application",
+             "extension":"exe"
+          }
+       ],
+       "buildCommand":null,
+       "TemplateName":"ARTIFACT_1"
+    }
 
 The first event to be traversed in the tree is an EiffelCompositionDefinedEvent and the JSON object extracted from it with **HistoryExtractionRules** is 
 
