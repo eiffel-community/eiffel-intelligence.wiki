@@ -112,7 +112,7 @@ and it will be appended at following location in aggregated object
 artifacts.0 is given by **HistoryPathRules** for EiffelArtifactCreatedEvent and has been appended to previous path.
 
 The resulting aggregated object is now:
-
+```
 {
    "fileInformation":[
       {
@@ -164,7 +164,7 @@ The resulting aggregated object is now:
       "version":"1.1.0"
    }
 }
-
+```
 
 
 
