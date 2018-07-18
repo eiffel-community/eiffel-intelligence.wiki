@@ -65,7 +65,7 @@ The new agggregeted object is now:
           }
        ],
        "buildCommand":null,
-       _**"internalComposition":{**_
+       **"internalComposition":{**
           _**"compositions":[**_
              _**{**_
                 _**"eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",**_
