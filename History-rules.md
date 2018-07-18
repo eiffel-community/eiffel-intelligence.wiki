@@ -87,7 +87,7 @@ The new agggregeted object is now:
 
 The next event to be traversed  is an EiffelArtifactCreatedEvent that previous EiffelCompositionDefinedEvent links to and the JSON object extracted from it with **HistoryExtractionRules** is 
 
-{
+'''{
    "id":"1100572b-c3j4-441e-abc9-b62f48080011",
    "gav":{
       "version":"1.33.0",
@@ -100,7 +100,7 @@ The next event to be traversed  is an EiffelArtifactCreatedEvent that previous E
          "classifier":"debug"
       }
    ]
-}
+}'''
 
 and it will be appended at following location in aggregated object
 
