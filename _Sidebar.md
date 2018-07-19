@@ -14,3 +14,5 @@ Menu
 
 [**Subscriptions**](https://github.com/Ericsson/eiffel-intelligence/wiki/Subscriptions)
 
+[**Known limitations**](https://github.com/Ericsson/eiffel-intelligence/wiki/Known-limitations)
+
