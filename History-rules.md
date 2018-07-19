@@ -173,6 +173,14 @@ We continue with aggregating the EiffelCompositionDefinedEvent linked by latest 
 
     {"eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66da4j","time":5005,"name":"Other composition"}
 
+with path for merge:
+
+    internalComposition.compositions.0 
+
+which appended to previous path become:
+
+    internalComposition.compositions.0.artifacts.0.internalComposition.compositions.0
+
 and the new aggregated object is:
 
 ```javascript
