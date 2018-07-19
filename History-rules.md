@@ -206,6 +206,15 @@ and the new aggregated object is:
                         "classifier":"debug"
                      }
                   ],
+                  "internalComposition":{
+                     "compositions":[
+                        {
+                           "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66da4j",
+                           "name":"Other composition",
+                           "time":5005
+                        }
+                     ]
+                  },
                   "id":"1100572b-c3j4-441e-abc9-b62f48080011",
                   "gav":{
                      "groupId":"com.othercompany.otherproduct",
@@ -228,3 +237,4 @@ and the new aggregated object is:
    }
 }
 ```
+
