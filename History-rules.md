@@ -214,6 +214,7 @@ and the new aggregated object is:
                         "classifier":"debug"
                      }
                   ],
+                  // internalComposition is the new addition
                   "internalComposition":{
                      "compositions":[
                         {
