@@ -168,3 +168,63 @@ The resulting aggregated object is now:
    }
 }
 ```
+
+We continue with aggregating the EiffelCompositionDefinedEvent linked by latest EiffelArtifactCreatedEvent we aggregated. Its HistoryExtractionRule results in:
+
+    {"eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66da4j","time":5005,"name":"Other composition"}
+
+and the new aggregated object is:
+
+```javascript
+{
+   "fileInformation":[
+      {
+         "extension":"jar",
+         "classifier":"debug"
+      },
+      {
+         "extension":"txt",
+         "classifier":"test"
+      },
+      {
+         "extension":"exe",
+         "classifier":"application"
+      }
+   ],
+   "buildCommand":null,
+   "internalComposition":{
+      "compositions":[
+         {
+            "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",
+            "name":"My composition",
+            "time":2000,
+            "artifacts":[
+               {
+                  "fileInformation":[
+                     {
+                        "extension":"jar",
+                        "classifier":"debug"
+                     }
+                  ],
+                  "id":"1100572b-c3j4-441e-abc9-b62f48080011",
+                  "gav":{
+                     "groupId":"com.othercompany.otherproduct",
+                     "artifactId":"other-system",
+                     "version":"1.33.0"
+                  }
+               }
+            ]
+         }
+      ]
+   },
+   "TemplateName":"ARTIFACT_1",
+   "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
+   "time":1481875891763,
+   "type":"EiffelArtifactCreatedEvent",
+   "gav":{
+      "groupId":"com.mycompany.myproduct",
+      "artifactId":"sub-system",
+      "version":"1.1.0"
+   }
+}
+```
