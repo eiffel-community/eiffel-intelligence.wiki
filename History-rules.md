@@ -238,3 +238,5 @@ and the new aggregated object is:
 }
 ```
 
+You can see that this latest internalComposition section was added to the latest artifacts element in the upper internalComposition section. This is also a reflection of the upstream tree returned from the Event Repository.
+
