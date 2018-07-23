@@ -266,7 +266,7 @@ which will give us the absolute path for merge
 
 and the aggregated object will now look like:
 
-```
+```javascript
 {
    "fileInformation":[
       {
@@ -301,6 +301,7 @@ and the aggregated object will now look like:
                      "compositions":[
                         {
                            "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66da4j",
+                           // sourceChanges is the new addition
                            "sourceChanges":[
                               {
                                  "submitter":{
