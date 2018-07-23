@@ -340,3 +340,19 @@ and the aggregated object will now look like:
 }
 ```
 
+Now it is time to aggregate the EiffelSourceChangeCreatedEvent  an its **HistoryExtractionRule** gives us following object to merge:
+```
+{
+   "SCCEventId":"ac085e24-ac4c-41be-912d-08c7afd32285",
+   "author":{
+      "name":"John Doe",
+      "email":"john.doe@company.com",
+      "id":"johndoe",
+      "group":"Team Gophers"
+   },
+   "issues":[
+
+   ]
+}
+```
+
