@@ -1,6 +1,6 @@
 Query aggregated objects can be done using two endpoints.
 
-## The first endpoint uses a free style query syntax used by MongoDB.
+## The first endpoint uses several criteria
 
 1. The criteria can be passed as URL parameter 
 
