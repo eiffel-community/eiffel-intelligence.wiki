@@ -21,6 +21,22 @@ Query aggregated objects can be done using two endpoints.
 }
 ``` 
 
+``` 
+{
+   "criteria":{
+      "testCaseExecutions.testCase.verdict":"PASSED",
+      "$or":[
+         {
+            "testCaseExecutions.testCase.id":"TC5"
+         },
+         {
+            "testCaseExecutions.testCase.id":"TC6"
+         }
+      ]
+   }
+}
+``` 
+
 
 ## The second endpoint is more strict and the user must provide the id of the event that started the aggregated object.
 
