@@ -20,6 +20,7 @@ Query aggregated objects can be done using two endpoints.
    }
 }
 ``` 
+Options part is optional.
 
 ## The second endpoint is more strict and the user must provide the id of the event that started the aggregated object.
 
