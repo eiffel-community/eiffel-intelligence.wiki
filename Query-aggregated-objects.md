@@ -10,8 +10,7 @@ Query aggregated objects can be done using two endpoints.
 
 2. The criteria can be passed as form body in a post request, example of body is presented below
 ``` 
-
-    {
+{
    "criteria":{
       "testCaseExecutions.testCase.verdict":"PASSED",
       "testCaseExecutions.testCase.id":"TC5"
