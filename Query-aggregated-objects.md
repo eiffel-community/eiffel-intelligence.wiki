@@ -1,7 +1,7 @@
 Query aggregated objects can be done using two endpoints.
 
 * The first uses a free style query syntax used by MongoDB.
-* * the criteria
+ * the criteria
 
 * The second endpoint is more strict an the user must provide the id of the event that started the aggregated object.
 
