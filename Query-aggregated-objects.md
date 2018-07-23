@@ -12,6 +12,7 @@ Query aggregated objects can be done using two endpoints.
 ``` javascript
 // This returns all objects that fulfills all three criteria. 
 // Notice that this is the same as just sending the id as criteria.
+// Since there will not be any other object with same id
 {
    "criteria":{
       "testCaseExecutions.testCase.verdict":"PASSED",
