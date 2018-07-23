@@ -24,7 +24,9 @@ Query aggregated objects can be done using two endpoints.
 }
 ``` 
 
-``` 
+``` javascript
+// This returns all objects where the verdict is PASSED
+// and the test case id is either TC5 or TC6. 
 {
    "criteria":{
       "testCaseExecutions.testCase.verdict":"PASSED",
