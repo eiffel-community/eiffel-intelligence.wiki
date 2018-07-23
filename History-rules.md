@@ -690,7 +690,8 @@ This results in following aggregated object:
                      "version":"1.33.0"
                   }
                },
-               // this second artifact information is the new addition to internal composition 
+               // this second artifact information is the new addition to 
+               // internal composition 
                {
                   "fileInformation":[
                      {
