@@ -454,7 +454,7 @@ and the aggregated object will now look like:
 ```
 
 Since the tree returns the first **EiffelSourceChangeCreatedEvent** we aggregate following information from it too.
-
+```
 {
    "SCCEventId":"552ad6a4-c522-47e2-9195-0481930979e4",
    "author":null,
@@ -468,7 +468,7 @@ Since the tree returns the first **EiffelSourceChangeCreatedEvent** we aggregate
       }
    ]
 }
-
+```
 with relative path:
 
     sourceCreations.1
