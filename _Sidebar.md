@@ -6,7 +6,7 @@ Menu
 
 [**REST API**](https://github.com/Ericsson/eiffel-intelligence/wiki/REST-API)
 
-1. [**Query aggregated objects**]
+1. [**Query aggregated objects**](https://github.com/Ericsson/eiffel-intelligence/wiki/Query-aggregated-objects)
 
 [**Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/Rules)
 
