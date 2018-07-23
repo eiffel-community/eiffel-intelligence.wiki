@@ -362,7 +362,7 @@ with relative path
 
 which will give us the absolute path for merge
 
-   internalComposition.compositions.0.artifacts.0.internalComposition.compositions.0.sourceChanges.0.sourceCreations.0
+    internalComposition.compositions.0.artifacts.0.internalComposition.compositions.0.sourceChanges.0.sourceCreations.0
 
 and the aggregated object will now look like:
 ```javascript
