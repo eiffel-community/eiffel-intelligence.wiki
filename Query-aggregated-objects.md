@@ -2,7 +2,7 @@ Query aggregated objects can be done using two endpoints.
 
 * The first uses a free style query syntax used by MongoDB.
     * the criterias can be passed as URL parameter 
-http://<host adress>:<host port>/query
+        http://<host adress>:<host port>/query
 
 * The second endpoint is more strict an the user must provide the id of the event that started the aggregated object.
 
