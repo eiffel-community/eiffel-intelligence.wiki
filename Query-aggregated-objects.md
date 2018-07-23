@@ -8,7 +8,7 @@ Query aggregated objects can be done using two endpoints.
 
         http://<host adress>:<host port>/query?request="testCaseExecutions.testCase.verdict:PASSED,testCaseExecutions.testCase.id:TC5,id:6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43"
 
-2. The criteria can be passed as form body in a post request, example of body is presented below
+2. The criteria can be passed as form body in a post request, example of body is presented below. Options section is optional.
 ``` 
 {
    "criteria":{
@@ -20,7 +20,7 @@ Query aggregated objects can be done using two endpoints.
    }
 }
 ``` 
-Options part is optional.
+
 
 ## The second endpoint is more strict and the user must provide the id of the event that started the aggregated object.
 
