@@ -452,3 +452,31 @@ and the aggregated object will now look like:
    }
 }
 ```
+
+Since the tree returns the first **EiffelSourceChangeCreatedEvent** we aggregate following information from it too.
+
+{
+   "SCCEventId":"552ad6a4-c522-47e2-9195-0481930979e4",
+   "author":null,
+   "issues":[
+      {
+         "type":"BUG",
+         "tracker":"JIRA",
+         "id":"JIRA-1234",
+         "uri":"http://jira.company.com/browse/JIRA-1234",
+         "transition":"RESOLVED"
+      }
+   ]
+}
+
+with relative path:
+
+    sourceCreations.1
+
+and absolute path:
+
+    internalComposition.compositions.0.artifacts.0.internalComposition.compositions.0.sourceChanges.0.sourceCreations.1.SCCEventId
+
+
+
+
