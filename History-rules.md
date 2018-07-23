@@ -722,5 +722,24 @@ This results in following aggregated object:
 }
 ```
 
+At last we aggregate the **EiffelArtifactCreatedEvent** that the received **EiffelArtifactCreatedEvent** links to. The same HistoryExtractionRule is used by all **EiffelArtifactCreatedEvent** and here we will get:
+```
+{
+   "id":"1100572b-c3b4-461e-abc9-b62f48087011",
+   "gav":{
+      "version":"1.33.0",
+      "artifactId":"other-system",
+      "groupId":"com.othercompany.secondproduct"
+   },
+   "fileInformation":[
+      {
+         "extension":"jar",
+         "classifier":"debug"
+      }
+   ]
+}
+```
+to merge at relative path "" and absolute path:
 
+    artifacts.0
 
