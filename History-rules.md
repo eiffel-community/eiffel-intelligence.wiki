@@ -169,7 +169,7 @@ The resulting aggregated object is now:
 }
 ```
 
-We continue with aggregating the EiffelCompositionDefinedEvent linked by latest EiffelArtifactCreatedEvent we aggregated. Its HistoryExtractionRule results in:
+We continue with aggregating the EiffelCompositionDefinedEvent linked by latest EiffelArtifactCreatedEvent we aggregated. Its **HistoryExtractionRule** results in:
 
     {"eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66da4j","time":5005,"name":"Other composition"}
 
@@ -248,4 +248,94 @@ and the new aggregated object is:
 ```
 
 You can see that this latest _internalComposition_ section was added to the latest artifacts element in the upper _internalComposition_ section. This is also a reflection of the upstream tree returned from _Event Repository_.
+
+We move further down the tree and will aggregate EiffelSourceChangeSubmittedEvent and after applying its **HistoryExtractionRule** we get 
+
+```
+{"SCSEventId":"3ce9df6e-cd45-4320-ae66-945f038caa1b","svnIdentifier":null,"submitter":{"name":"Jane Doe","email":"jane.doe@company.com"}}
+```
+
+with relative path for merge
+
+    sourceChanges.0
+
+which will give us the absolute path for merge
+
+    internalComposition.compositions.0.artifacts.0.internalComposition.compositions.0.sourceChanges.0
+
+
+and the aggregated object will now look like:
+
+```
+{
+   "fileInformation":[
+      {
+         "extension":"jar",
+         "classifier":"debug"
+      },
+      {
+         "extension":"txt",
+         "classifier":"test"
+      },
+      {
+         "extension":"exe",
+         "classifier":"application"
+      }
+   ],
+   "buildCommand":null,
+   "internalComposition":{
+      "compositions":[
+         {
+            "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66de47",
+            "name":"My composition",
+            "time":2000,
+            "artifacts":[
+               {
+                  "fileInformation":[
+                     {
+                        "extension":"jar",
+                        "classifier":"debug"
+                     }
+                  ],
+                  "internalComposition":{
+                     "compositions":[
+                        {
+                           "eventId":"fb6ef12d-25fb-4d77-b9fd-87688e66da4j",
+                           "sourceChanges":[
+                              {
+                                 "submitter":{
+                                    "name":"Jane Doe",
+                                    "email":"jane.doe@company.com"
+                                 },
+                                 "SCSEventId":"3ce9df6e-cd45-4320-ae66-945f038caa1b",
+                                 "svnIdentifier":null
+                              }
+                           ],
+                           "name":"Other composition",
+                           "time":5005
+                        }
+                     ]
+                  },
+                  "id":"1100572b-c3j4-441e-abc9-b62f48080011",
+                  "gav":{
+                     "groupId":"com.othercompany.otherproduct",
+                     "artifactId":"other-system",
+                     "version":"1.33.0"
+                  }
+               }
+            ]
+         }
+      ]
+   },
+   "TemplateName":"ARTIFACT_1",
+   "id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
+   "time":1481875891763,
+   "type":"EiffelArtifactCreatedEvent",
+   "gav":{
+      "groupId":"com.mycompany.myproduct",
+      "artifactId":"sub-system",
+      "version":"1.1.0"
+   }
+}
+```
 
