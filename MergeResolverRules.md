@@ -82,15 +82,16 @@ The same result could have been achieved with merge rule:
 and extracted content:
     "{test_time: some_time, test_name: some_name, event_id: someLevelId}"
 
-# Example 2 -
+# Example 2 - array aggregations:
+
+For aggregating arrays we use an array of JSON objects as merge rule. 
+
+     "[{NONEPATH:NONE},  {test_suite: [{test_suite_started_event_id: meta.id}]} ]" 
+
+The first 
+
 
 # Example 3 - handling places with same key value pair:
 
 When aggregating the same key and value in several locations (not recommended since not enough situations tested) you can use an array representation of merge rule.
 
-
-Other example is 
-
-    "[{NONEPATH:NONE}, {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} ]} ]" 
-
-which consists from array with two fields, first is expression {NONEPATH:NONE} that should not exist in aggregated object, actually it could be any words you like. Second part is {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} that will form a new JSON object that will be inserted to the aggregated object after evaluation of "meta.id". Another example could be insertion of object obtained in "ExtractionRules" to the array element that has trigger_event_id matching the event id target field from incoming event "TEST_CASE_EXECUTION" link JSON object.
