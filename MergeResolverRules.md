@@ -82,7 +82,11 @@ The same result could have been achieved with merge rule:
 and extracted content:
     "{test_time: some_time, test_name: some_name, event_id: someLevelId}"
 
-# Example 2:
+# Example 2 -
+
+# Example 3 - handling places with same key value pair:
+
+When aggregating the same key and value in several locations (not recommended since not enough situations tested) you can use an array representation of merge rule.
 
 
 Other example is 
