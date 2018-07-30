@@ -89,12 +89,15 @@ For aggregating arrays we use an array of JSON objects as merge rule.
 
      "MergeResolverRules" :"[{NONEPATH:NONE},  {test_suite: [{test_suite_started_event_id: meta.id}]} ]" 
 
-and content:
+and content object:
 
     {test_suite_started_event_id: some_id, test_suite_name : some_name }    
 
-The first element in the array will be used to find the location where the new array will be stored. If that location is not found then the root will be considered as the location for the array aggregation. In this example we have a path that will not be found in an aggregated object so and array with name test_suite will
+The first element in the array will be used to find the location where the new array will be stored. If that location is not found then the root will be considered as the location for the array aggregation. In this example we have a path that will not be found in an aggregated object so an array with key name test_suite will be created and its first element will be the content object.
 
+    "MergeResolverRules": "[{test_suite_started_event_id: links | [?type=='IUT'] | [0].target},  {test_case : [{ test_case_triggered_event_id:meta.id}] }]",
+
+The rule above helps us append a test_case to a certain 
 
 
 # Example 3 - handling places with same key value pair:
