@@ -49,13 +49,13 @@ Example object:
    ]
 }
 ```
-Example 1:
+# Example 1:
 
     "MergeResolverRules" : "{level2:{event_id: %IdentifyRules%}}"
 
 will result after replacing the marker by EI in rule:
 
-    {level2:{event_id: <id_of_event>}}
+    {level2:{event_id: someLevelId}}
 
 With extracted content:
     
@@ -74,6 +74,17 @@ We get the below object to append to the root. We have also identified that leve
    }
 }
 ```
+
+The same result could have been achieved with merge rule:
+
+    "MergeResolverRules" : "{level2:{property2: p2value}}"
+
+and extracted content:
+    "{test_time: some_time, test_name: some_name, event_id: someLevelId}"
+
+# Example 2:
+
+
 Other example is 
 
     "[{NONEPATH:NONE}, {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} ]} ]" 
