@@ -80,15 +80,21 @@ The same result could have been achieved with merge rule:
     "MergeResolverRules" : "{level2:{property2: p2value}}"
 
 and extracted content:
+
     "{test_time: some_time, test_name: some_name, event_id: someLevelId}"
 
 # Example 2 - array aggregations:
 
 For aggregating arrays we use an array of JSON objects as merge rule. 
 
-     "[{NONEPATH:NONE},  {test_suite: [{test_suite_started_event_id: meta.id}]} ]" 
+     "MergeResolverRules" :"[{NONEPATH:NONE},  {test_suite: [{test_suite_started_event_id: meta.id}]} ]" 
 
-The first 
+and content:
+
+    {test_suite_started_event_id: some_id, test_suite_name : some_name }    
+
+The first element in the array will be used to find the location where the new array will be stored. If that location is not found then the root will be considered as the location for the array aggregation. In this example we have a path that will not be found in an aggregated object so and array with name test_suite will
+
 
 
 # Example 3 - handling places with same key value pair:
