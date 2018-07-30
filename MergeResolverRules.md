@@ -1,4 +1,56 @@
-JMESPath identifier of the place where to insert the JSON object from _"ExtractionRules"_. If MergeResolverRules is null _"ExtractionRules"_ object will be inserted to the root of aggregated object. Other example is 
+JMESPath identifier of the place where to insert the JSON object from _"ExtractionRules"_. If MergeResolverRules is null _"ExtractionRules"_ object will be inserted to the root of aggregated object. 
+
+The location in the aggregated object where the extracted content will be merge can be specified with path elements and a value to exist at that, but not all elements of a path are needed. The aggregated object will be flattened and all paths that contains the path elements in the given order will be collected. Then we check the value and the path with the value is the winning path. If no value from the paths match the given value then we take the longest path that contains the given path elements.
+
+Example object:
+```javaScript
+{
+   "id":"eventId",
+   "fakeArray":[
+      {
+         "event_id":"fakeId",
+         "fake_data":"also_fake"
+      }
+   ],
+   "level1":{
+      "property1":"p1value",
+      "level2":{
+         "property2":"p2value",
+         "lvl2Array":[
+            {
+               "oneElem":"oneElemValue",
+               "2ndElem":{
+                  "3rdElem":"3rdElemValue",
+                  "artifacts":[
+                     {
+                        "event_id":"artifact_id_1",
+                        "artifact_data":"artifact1data"
+                     },
+                     {
+                        "event_id":"artifact_id_2",
+                        "artifact_data":"artifact2data"
+                     }
+                  ]
+               }
+            }
+         ]
+      }
+   },
+   "type":"eventType",
+   "test_cases":[
+      {
+         "event_id":"testcaseid1",
+         "test_data":"testcase1data"
+      },
+      {
+         "event_id":"testcaseid2",
+         "test_data":"testcase2data"
+      }
+   ]
+}
+```
+
+Other example is 
 
     "[{NONEPATH:NONE}, {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} ]} ]" 
 
