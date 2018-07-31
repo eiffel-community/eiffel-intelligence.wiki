@@ -98,9 +98,3 @@ The first element in the array will be used to find the location where the new a
     "MergeResolverRules": "[{test_suite_started_event_id: links | [?type=='IUT'] | [0].target},  {test_case : [{ test_case_triggered_event_id:meta.id}] }]",
 
 The rule above helps us create an array for test cases or append a test case to a certain test suite identified by the linked id.
-
-
-# Example 3 - handling places with same key value pair:
-
-When aggregating the same key and value in several locations (not recommended since not enough situations tested) you can use an array representation of merge rule.
-
