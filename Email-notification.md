@@ -6,8 +6,15 @@ _**OBS! Comments are only for documentation purposes and a subscription should n
 {
   // the name of the subscription to make it easy to search for it
   "subscriptionName": "Subscription_1",
+  // the name of the user creating or updating the subscription
+  // this will be overriden by signum if ldap authorization is enabled
   "userName" : "DEF",
+  // instructs whether same subscription should be re-triggered for new additions
+  // to the aggregated object. If false only first time the conditions are fulfilled 
+  // a notification will be triggered. No matter how many times the aggregated object
+  // is updated.
   "repeat": false,
+  // creation time in system time
   "created": "data-time",
   "notificationType": "MAIL",
   "notificationMeta": "example@ericsson.com",
