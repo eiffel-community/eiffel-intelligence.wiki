@@ -17,7 +17,7 @@ Menu
 [**Running Eiffel Intelligence**](https://github.com/Ericsson/eiffel-intelligence/wiki/Running-Eiffel-Intelligence)
 
 [**Subscriptions**](https://github.com/Ericsson/eiffel-intelligence/wiki/Subscriptions)
-1. [REST POST notification](https://github.com/Ericsson/eiffel-intelligence/wiki/REST-POST-notification)
-2. [Email notification](https://github.com/Ericsson/eiffel-intelligence/wiki/Email-notification)
+1. [**REST POST notification**](https://github.com/Ericsson/eiffel-intelligence/wiki/REST-POST-notification)
+2. [**Email notification**](https://github.com/Ericsson/eiffel-intelligence/wiki/Email-notification)
 [**Known limitations**](https://github.com/Ericsson/eiffel-intelligence/wiki/Known-limitations)
 
