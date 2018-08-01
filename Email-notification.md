@@ -1,1 +1,44 @@
-Email notification
+A valid subscription for email notification is provided below with comments for each field. 
+OBS! Comments are only for documentation purposes and a subscription should not contain them. The subscription will be rejected at this moment.
+
+```
+{
+  "subscriptionName": "Subscription_1",
+  "userName" : "DEF",
+  "repeat": false,
+  "created": "data-time",
+  "notificationType": "MAIL",
+  "notificationMeta": "example@ericsson.com",
+  "restPostBodyMediaType": "application/json",
+  "notificationMessageKeyValues": [
+    {
+      "formkey": "",
+      "formvalue": "@"
+    }
+  ],
+  "requirements": [
+    {
+      "type": "ARTIFACT_1",
+      "conditions": [
+        {
+          "jmespath": "gav.groupId=='com.mycompany.myproduct'"
+        },
+        {
+          "jmespath": "testCaseExecutions[?testCase.conclusion == 'SUCCESSFUL' && testCase.id=='TC5']"
+        }
+      ]
+    },
+    {
+      "type": "ARTIFACT_1",
+      "conditions": [
+        {
+          "jmespath": "gav.groupId=='com.mycompany.myproduct'"
+        },
+        {
+          "jmespath": "testCaseExecutions[?testCaseStartedEventId == '13af4a14-f951-4346-a1ba-624c79f10e98']"
+        }
+      ]
+    }
+  ]
+}
+```
