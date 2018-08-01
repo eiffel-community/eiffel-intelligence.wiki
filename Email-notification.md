@@ -1,9 +1,10 @@
 A valid subscription for email notification is provided below with comments for each field. 
 
-_**OBS! Comments are only for documentation purposes and a subscription should not contain them. The subscription will be rejected at this moment.**_
+_**OBS! Comments are only for documentation purposes and a subscription should not contain them. The subscription will be rejected at this moment if it contains comments.**_
 
 ```javascript
 {
+  // the name of the subscription to make it easy to search for it
   "subscriptionName": "Subscription_1",
   "userName" : "DEF",
   "repeat": false,
