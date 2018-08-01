@@ -16,9 +16,13 @@ _**OBS! Comments are only for documentation purposes and a subscription should n
   "repeat": false,
   // creation time in system time
   "created": "data-time",
+  // how to notify the user
   "notificationType": "MAIL",
+  // email adress
   "notificationMeta": "example@ericsson.com",
+  // used only for REST POST notifications
   "restPostBodyMediaType": "application/json",
+  // content of the message
   "notificationMessageKeyValues": [
     {
       "formkey": "",
