@@ -11,7 +11,7 @@ I you want to test the latest code in github clone the project and compile it wi
 
     mvn clean install
 
-append -DskipTests if you want to skip the tests since the latest on master always has passed the tests. The war file should now be found under target folder in your cloned project.
+append **_-DskipTests_** if you want to skip the tests since the latest on master always has passed the tests. The war file should now be found under target folder in your cloned project.
 
 Now that you have the executable run :
 
