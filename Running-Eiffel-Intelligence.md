@@ -3,7 +3,11 @@
 ## _Prerequisites_
 
 Eiffel intelligence is Spring microservice distributed in a war file. To start the service download the war file from 
-[jitpack.io](https://jitpack.io/#Ericsson/eiffel-intelligence) and run :
+[jitpack.io](https://jitpack.io/#Ericsson/eiffel-intelligence) and look for the latest version. Now replace the latest version in the link below:
+
+    https://jitpack.io/com/github/Ericsson/eiffel-intelligence/<version>/eiffel-intelligence-<version>.war
+
+Now that you have the executable run :
 
     java -jar eiffel-intelligence-<version>.war
 
