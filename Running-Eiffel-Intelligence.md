@@ -1,3 +1,20 @@
 # _Starting Eiffel Intelligence service_
 
 ## _Prerequisites_
+
+Eiffel intelligence is Spring microservice distributed in a war file. To start the service download the war file from 
+[jitpack.io](https://jitpack.io/#Ericsson/eiffel-intelligence) and run :
+
+    java -jar eiffel-intelligence-<version>.war
+
+if you want to run with default configuration for local message buss and MongoDB.
+
+Own configuration can be provided with 
+
+    java -jar eiffel-intelligence-<version>.war --spring.config.location=file:<path to own application.properties>
+
+remember to keep the name of the properties file if you are a beginner to Spring. More advanced Spring user can look [here](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.html) for more information about using external configuration.
+
+If only few properties need to be overridden then use java opts, for example
+
+    java -jar eiffel-intelligence-<version>.war -Dspring.data.mongodb.port=27019
