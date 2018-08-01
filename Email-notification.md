@@ -22,7 +22,10 @@ _**OBS! Comments are only for documentation purposes and a subscription should n
   "notificationMeta": "example@ericsson.com",
   // used only for REST POST notifications
   "restPostBodyMediaType": "application/json",
-  // content of the message
+  // content of the message. form key should always be an empty string.
+  // form value will be run through jmespath engine to extract 
+  // content from aggregated object. Here the whole aggregated object
+  // is passed.
   "notificationMessageKeyValues": [
     {
       "formkey": "",
