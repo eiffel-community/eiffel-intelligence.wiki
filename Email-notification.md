@@ -33,8 +33,11 @@ _**OBS! Comments are only for documentation purposes and a subscription should n
       "formvalue": "@"
     }
   ],
+  // an array of requirements. At least one requirement should be fulfilled to
+  // trigger this subscription. 
   "requirements": [
     {
+      // just informative. subscription is not dependent on this to work
       "type": "ARTIFACT_1",
       "conditions": [
         {
