@@ -39,6 +39,9 @@ _**OBS! Comments are only for documentation purposes and a subscription should n
     {
       // just informative. subscription is not dependent on this to work
       "type": "ARTIFACT_1",
+      // Array of conditions. Here we use JMESPATH condition based on content in
+      // aggregated object. All conditions needs to be fulfilled in order for
+      // a requirement to be fulfilled.
       "conditions": [
         {
           "jmespath": "gav.groupId=='com.mycompany.myproduct'"
@@ -49,7 +52,9 @@ _**OBS! Comments are only for documentation purposes and a subscription should n
       ]
     },
     {
+      // see above
       "type": "ARTIFACT_1",
+      // see above
       "conditions": [
         {
           "jmespath": "gav.groupId=='com.mycompany.myproduct'"
