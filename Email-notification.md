@@ -16,8 +16,8 @@ _**Subscription templates can be found [here](https://github.com/Ericsson/eiffel
   // a notification will be triggered. No matter how many times the aggregated object
   // is updated.
   "repeat": false,
-  // creation time in system time
-  "created": "data-time",
+  // creation time in system time. added by Eiffel Intelligence
+  "created": 1523473956269,
   // how to notify the user
   "notificationType": "MAIL",
   // email adress
