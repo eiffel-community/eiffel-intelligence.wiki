@@ -2,4 +2,6 @@ When the desired Eiffel events have been aggregated a user would like to be noti
 
 We support today notifications by email or by doing rest post.
 
+It is possible for users to add comments, at any level, in subscriptions. These comments should be a new field in the given subscription, e.g., "description": "It is my comment"
+
 
