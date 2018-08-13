@@ -4,9 +4,9 @@ Before deploying a new instance of Eiffel Intelligence it is good to test the de
 
 In this way every user testing will get its own test space that will be removed after feedback to the user.
 
-
-
 ## Test Rule on given Event
+
+This endpoint allows to test the result of a JMESPath expression of an event.
 
     POST /rules/rule-check
 
@@ -15,6 +15,70 @@ Query parameters:
 
 Body (application/json)  
 <[Eiffel Event](https://github.com/eiffel-community/eiffel)>
+
+For example if we run the following JMESPath expresion:
+```javascript
+{
+   id:meta.id,
+   type:meta.type,
+   time:meta.time,
+   gav:data.gav,
+   fileInformation:data.fileInformation,
+   buildCommand:data.buildCommand
+}
+```
+on Eiffel event:
+```javascript
+{
+   "links": [
+      {
+         "target": "1921bc9f-59e1-45b7-8bb1-26602ed667b1",
+         "type": "COMPOSITION"
+      },
+      {
+         "target": "1921bc9f-59e1-45b7-8bb1-26602ed667b1",
+         "type": "CAUSE"
+      },
+      {
+         "target": "55da5d47-fb10-43c8-97d2-cbd5eb9a2676",
+         "type": "PREVIOUS_VERSION"
+      }
+   ],
+   "meta": {
+      "id": "e90daae3-bf3f-4b0a-b899-67834fd5ebd0",
+      "source": {
+         "domainId": "example.domain"
+      },
+      "time": 1484061386383,
+      "type": "EiffelArtifactCreatedEvent",
+      "version": "1.0.0"
+   },
+   "data": {
+      "customData": [
+         {
+            "value": "ArtCC1",
+            "key": "name"
+         },
+         {
+            "value": 5000,
+            "key": "iteration"
+         }
+      ],
+      "fileInformation": [
+         {
+            "classifier": "",
+            "extension": "jar"
+         }
+      ],
+      "gav": {
+         "artifactId": "component-1",
+         "version": "1.5000.0",
+         "groupId": "com.mycompany.myproduct"
+      }
+   }
+}
+```
+
 
 Examples of this endpoint using curl  
 
