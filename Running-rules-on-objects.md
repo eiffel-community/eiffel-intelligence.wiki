@@ -105,8 +105,11 @@ will give
 
 
 ## Test a list of Rules on given list of events
+This end point is to test a complete aggregation using rule sets for every event you need to be aggregated.
 
     POST /rules/rule-check/aggregation
+
+
 
 Body (application/json)  
  
