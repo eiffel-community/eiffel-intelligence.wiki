@@ -4,7 +4,7 @@ Before deploying a new instance of Eiffel Intelligence it is good to test the de
 
 In this way every user testing will get its own test space that will be removed after feedback to the user.
 
-## Test Rule on given Event
+## Test JMESPath expression on given Event
 
 This endpoint allows to test the result of a JMESPath expression of an event.
 
@@ -104,7 +104,7 @@ will give
 ```
 
 
-## Test a list of Rules on given list of events
+## Test a list of rule sets on given list of events
 This end point is to test a complete aggregation using rule sets for every event you need to be aggregated. And a list of events. The result is the aggregated object containing the desired information from the events as you have specified in the rules.
 
     POST /rules/rule-check/aggregation
