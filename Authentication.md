@@ -1,11 +1,11 @@
 This lists all endpoints available concerning authentication.
 
-|Endpoint         |Method|
-|-----------------|------|
-|/auth            |GET   |
-|/auth/login      |GET   |
-|/auth/logout     |GET   |
-|/auth/checkStatus|GET   |
+|Method|Endpoint         |
+|------|-----------------|
+|GET   |/auth            |
+|GET   |/auth/login      |
+|GET   |/auth/logout     |
+|GET   |/auth/checkStatus|
 
 ## Check if security is enabled
 
