@@ -1,4 +1,4 @@
-This lists all endpoints available concerning authentication.
+This lists all endpoints available for authentication.
 
 |Method|Endpoint         |
 |------|-----------------|
