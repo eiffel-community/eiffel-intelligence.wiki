@@ -4,6 +4,8 @@ Before deploying a new instance of Eiffel Intelligence it is good to test the de
 
 In this way every user testing will get its own test space that will be removed after feedback to the user.
 
+A GUI is also implemented in [Eiffel Intelligence Frontend](https://github.com/Ericsson/eiffel-intelligence-frontend)
+
 ## Test JMESPath expression on given Event
 
 This endpoint allows to test the result of a JMESPath expression of an event.
