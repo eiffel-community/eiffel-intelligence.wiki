@@ -12,6 +12,8 @@ Menu
 
 2. [**Running rules on objects**](https://github.com/Ericsson/eiffel-intelligence/wiki/Running-rules-on-objects)
 
+3. [**Authentication**](https://github.com/Ericsson/eiffel-intelligence/wiki/Authentication)
+
 [**Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/Rules)
 1. [**MergeResolverRules**](https://github.com/Ericsson/eiffel-intelligence/wiki/MergeResolverRules)
 
