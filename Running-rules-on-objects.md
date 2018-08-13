@@ -105,7 +105,7 @@ will give
 
 
 ## Test a list of Rules on given list of events
-This end point is to test a complete aggregation using rule sets for every event you need to be aggregated.
+This end point is to test a complete aggregation using rule sets for every event you need to be aggregated. And a list of events. The result is the aggregated object containing the desired information from the events as you have specified in the rules.
 
     POST /rules/rule-check/aggregation
 
