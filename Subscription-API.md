@@ -8,7 +8,7 @@ This lists all endpoints available concerning subscriptions.
 |/subscriptions/{name}|DELETE|
 |/subscriptions       |GET   |
 
-## Creates subscriptions
+## Create subscriptions
 
     POST /subscriptions
 
@@ -24,7 +24,7 @@ Curl command
 
     curl -X GET -H "Content-type: application/json"  http://<host>:8090/subscriptions/<name>
 
-## Updates subscriptions
+## Update subscriptions
 
     PUT /subscriptions
 
