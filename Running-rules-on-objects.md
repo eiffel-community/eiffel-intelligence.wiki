@@ -11,7 +11,7 @@ In this way every user testing will get its own test space that will be removed 
     POST /rules/rule-check
 
 Query parameters:  
-**rule**=<[Rule](https://github.com/Ericsson/eiffel-intelligence/wiki/Rules)>  
+**rule**=<[JMESPATH Expression](http://jmespath.org/specification.html#identifiers)>  
 
 Body (application/json)  
 <[Eiffel Event](https://github.com/eiffel-community/eiffel)>
