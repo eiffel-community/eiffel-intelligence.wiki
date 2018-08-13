@@ -10,8 +10,9 @@ Menu
 
 1. [**Query aggregated objects**](https://github.com/Ericsson/eiffel-intelligence/wiki/Query-aggregated-objects)
 
-[**Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/Rules)
+2. [**Running rules on objects**](https://github.com/Ericsson/eiffel-intelligence/wiki/Running-rules-on-objects)
 
+[**Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/Rules)
 1. [**MergeResolverRules**](https://github.com/Ericsson/eiffel-intelligence/wiki/MergeResolverRules)
 
 2. [**History Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/History-rules)
