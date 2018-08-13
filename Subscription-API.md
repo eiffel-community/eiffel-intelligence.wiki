@@ -1,4 +1,4 @@
-This lists all endpoints available concerning subscriptions.
+This lists all endpoints available for subscriptions.
 
 |Method|Endpoint             |
 |------|---------------------|
