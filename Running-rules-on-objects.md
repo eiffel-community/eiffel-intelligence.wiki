@@ -16,6 +16,10 @@ Query parameters:
 Body (application/json)  
 <[Eiffel Event](https://github.com/eiffel-community/eiffel)>
 
+Examples of this endpoint using curl  
+
+    curl -X POST -H "Content-type:application/json" --data @EiffelArtifactCreatedEvent.json http://localhost:8090/rules/rule-check?rule=%7Bid%3Ameta.id%2Ctype%3Ameta.type%2Ctime%3Ameta.time%2Cgav%3Adata.gav%2CfileInformation%3Adata.fileInformation%2CbuildCommand%3Adata.buildCommand%7D
+
 For example if we run the following JMESPath expresion:
 ```javascript
 {
@@ -78,11 +82,6 @@ on Eiffel event:
    }
 }
 ```
-
-
-Examples of this endpoint using curl  
-
-    curl -X POST -H "Content-type:application/json" --data @EiffelArtifactCreatedEvent.json http://localhost:8090/rules/rule-check?rule=%7Bid%3Ameta.id%2Ctype%3Ameta.type%2Ctime%3Ameta.time%2Cgav%3Adata.gav%2CfileInformation%3Adata.fileInformation%2CbuildCommand%3Adata.buildCommand%7D
 
 ## Test a list of Rules on given list of events
 
