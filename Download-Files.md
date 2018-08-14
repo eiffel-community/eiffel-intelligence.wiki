@@ -10,3 +10,10 @@ These entrypoint exits today:
 |GET   |/download/eventsTemplate        |Returns events template file|
 
 
+## List available files
+
+    GET /download
+
+Curl command
+
+    curl -X GET -H "Content-type: application/json" http://<host>:8090/download
