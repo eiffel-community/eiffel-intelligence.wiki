@@ -1,3 +1,8 @@
+|Method|Endpoint             |
+|------|---------------------|
+|POST |/rules/rule-check|
+|POST | /rules/rule-check/aggregation|
+
 Before deploying a new instance of Eiffel Intelligence it is good to test the desired rules that they give the desired outcome. Therefore it is possible to test the rules on a test instance of Eiffel Intelligence. This means that this instance needs to be dedicated to only testing rules and it can be one per company,organization or department. The property controlling this feature should be set to true:
 
     testaggregated.enabled: true
