@@ -118,7 +118,7 @@ This end point is to test a complete aggregation using rule sets for every event
 
 
 
-**Body (application/json)  **
+**Body (application/json)**  
  
     {  
        "listEventsJson": <Eiffel Events>,  
