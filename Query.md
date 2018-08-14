@@ -18,7 +18,13 @@ Examples of this endpoint using curl
     GET /query
 
 **Query parameters**:  
-request= {"criteria" :{"aggregatedObject.id" : "<expectedAggrId>", "aggregatedObject.gav.groupId" : "com.mycompany.myproduct"}}  
+
+    request={
+      "criteria" :{
+        "aggregatedObject.id" : "<expectedAggrId>", 
+        "aggregatedObject.gav.groupId" : "com.mycompany.myproduct"
+      }
+    }  
   
 Examples of this endpoint using curl  
  
