@@ -7,6 +7,6 @@ These entrypoint exits today:
 |GET   |/download                       |List available files that can be downloaded|
 |GET   |/download/subscriptionsTemplate |Returns subscription template file|
 |GET   |/download/rulesTemplate         |Returns rules template file|
-|GET   |/download/eventsTemplate        |Return events template file|
+|GET   |/download/eventsTemplate        |Returns events template file|
 
 
