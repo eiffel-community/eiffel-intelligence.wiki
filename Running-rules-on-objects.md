@@ -17,10 +17,10 @@ This endpoint allows to test the result of a JMESPath expression of an event.
 
     POST /rules/rule-check
 
-Query parameters:  
-**rule**=<[JMESPATH Expression](http://jmespath.org/specification.html#identifiers)>  
+**Query parameters:**  
+rule=<[JMESPATH Expression](http://jmespath.org/specification.html#identifiers)>  
 
-Body (application/json)  
+**Body (application/json)**  
 <[Eiffel Event](https://github.com/eiffel-community/eiffel)>
 
 Examples of this endpoint using curl  
@@ -118,7 +118,7 @@ This end point is to test a complete aggregation using rule sets for every event
 
 
 
-Body (application/json)  
+**Body (application/json)  **
  
     {  
        "listEventsJson": <Eiffel Events>,  
