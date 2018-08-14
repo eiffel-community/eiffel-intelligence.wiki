@@ -16,7 +16,7 @@ Menu
 
 4. [**Subscriptions**](https://github.com/Ericsson/eiffel-intelligence/wiki/Subscription-API)
 
-5. [**Authentication**](https://github.com/Ericsson/eiffel-intelligence/wiki/Download-Files)
+5. [**Download files**](https://github.com/Ericsson/eiffel-intelligence/wiki/Download-Files)
 
 [**Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/Rules)
 1. [**MergeResolverRules**](https://github.com/Ericsson/eiffel-intelligence/wiki/MergeResolverRules)
