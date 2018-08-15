@@ -57,23 +57,27 @@ Example of a subscription:
 
     POST /subscriptions
 
-Curl command
+Curl command example
 
     curl -X POST -H "Content-type: application/json" --data @<path to file> http://<host>:8090/subscriptions
 
+
 ## Get subscriptions for the given names separated by comma(,)
 
+    Get a single specific subscription or get multiples subscriptions with a comma separated list to the same endpoint
+
     GET /subscriptions/<name>
+    GET /subscriptions/<name>,<name>,<name>
 
-Curl command
+Curl command example
 
-    curl -X GET -H "Content-type: application/json"  http://<host>:8090/subscriptions/<name>
+    curl -X GET -H "Content-type: application/json"  http://<host>:8090/subscriptions/<name>,<name>,<name>
 
 ## Update subscriptions
 
     PUT /subscriptions
 
-Curl command
+Curl command example 
 
     curl -X PUT -H "Content-type: application/json"  --data @<path to json file> http://<host>:8090/subscriptions
 
@@ -81,7 +85,7 @@ Curl command
 
     DELETE /subscriptions/<name>
 
-Curl command
+Curl command example
 
     curl -X DELETE -H "Content-type: application/json"  http://<host>:8090/subscriptions/<name>
 
@@ -89,6 +93,6 @@ Curl command
 
     GET /subscriptions
 
-Curl command
+Curl command example
 
     curl -X GET -H "Content-type: application/json"  http://<host>:8090/subscriptions
