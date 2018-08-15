@@ -8,7 +8,7 @@ Menu
 
 [**REST API**](https://github.com/Ericsson/eiffel-intelligence/wiki/REST-API)
 
-6. [**Query aggrigated objects**](https://github.com/Ericsson/eiffel-intelligence/wiki/Query)
+1. [**Query aggrigated objects**](https://github.com/Ericsson/eiffel-intelligence/wiki/Query)
 
 2. [**Running rules on objects**](https://github.com/Ericsson/eiffel-intelligence/wiki/Running-rules-on-objects)
 
