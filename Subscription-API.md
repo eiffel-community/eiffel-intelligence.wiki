@@ -8,7 +8,7 @@
 
 ## Create subscriptions
 
-Takes the subscription rules, the name for subscription and the user name of the person registering this subscription and saves the subscription in subscription database. The subscription name needs to be unique.
+Takes the subscription rules, the name for subscription and the user name of the person registering this subscription and saves the subscription in subscription database. The subscription name needs to be unique. Multiple subscriptions may be sent through a json array.
 
     POST /subscriptions
 
@@ -20,46 +20,13 @@ Example of a subscription:
 ```
 [
   {
-    "subscriptionName": "Subscription_Test",
-    "userName": "ABC",
-    "created": "2018-08-13",
-    "repeat": false,
-    "notificationMeta": "http://127.0.0.1:3000/ei/test_subscription_rest",
-    "notificationType": "REST_POST",
-    "restPostBodyMediaType": "application/x-www-form-urlencoded",
-    "notificationMessageKeyValues": [
-      {
-        "formkey": "e",
-        "formvalue": "{parameter: [{ name: 'jsonparams', value : to_string(@) }, { name: 'runpipeline', value : 'mybuildstep' }]}"
-      }
-    ],
-    "requirements": [
-      {
-        "type": "ARTIFACT_1",
-        "conditions": [
-          {
-            "jmespath": "gav.groupId=='com.mycompany.myproduct'"
-          },
-          {
-            "jmespath": "testCaseExecutions[?testCase.conclusion == 'SUCCESSFUL' && testCase.id=='TC5']"
-          }
-        ]
-      },
-      {
-        "type": "ARTIFACT_1",
-        "conditions": [
-          {
-            "jmespath": "gav.groupId=='com.mycompany.myproduct'"
-          },
-          {
-            "jmespath": "testCaseExecutions[?testCaseStartedEventId == '13af4a14-f951-4346-a1ba-624c79f10e98']"
-          }
-        ]
-      }
-    ]
+    ..Subscription 1..
+  },
+  {
+    ..Subscription 2..
   }
 ]
-```
+````
 
 ## Get subscriptions for the given names
 
@@ -74,7 +41,7 @@ Curl command example
 
 ## Update subscriptions
 
-Modify existing Subscriptions based on subscriptionName.
+Modify existing Subscriptions based on subscriptionName. Multiple subscriptions may be sent through a json array.
 
     PUT /subscriptions
 
