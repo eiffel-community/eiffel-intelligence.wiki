@@ -32,7 +32,7 @@ Examples of this endpoint using curl
 Examples of criterias:  
 ``` javascript
 // This returns all objects where the aggregatedObject.id is 6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43
-// or aggregatedObject.gav.groupId is com.mycompany.myproduct
+// or aggregatedObject.gav.groupId is com.mycompany.myproduct  
 {
   "criteria" : {
     "$or": [
@@ -48,20 +48,23 @@ Examples of criterias:
 
 ``` javascript
 // This returns all objects where TC5 succeeded in 
-// the array testCaseExecutions
+// the array testCaseExecutions and aggregatedObject.id is 6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43
+
 
 {
-  {
-    "criteria": {
-      "aggregatedObject.testCaseExecutions": { 
-        "$elemMatch": { 
-          "outcome.conclusion": "SUCCESSFUL", 
-          "outcome.id": "TC5"
-        }
+  "criteria": {
+    "aggregatedObject.testCaseExecutions": { 
+      "$elemMatch": { 
+        "outcome.conclusion": "SUCCESSFUL", 
+        "outcome.id": "TC5"
       }
     }
+  },
+  "options": {
+    "aggregatedObject.id": "6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43"
   }
 }
+
 ```
 # Query missed notifications  
     GET /queryMissedNotifications  
