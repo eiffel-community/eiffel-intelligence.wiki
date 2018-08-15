@@ -48,8 +48,8 @@ Examples of criterias:
 
 ``` javascript
 // This returns all objects where TC5 succeeded in 
-// the array testCaseExecutions and aggregatedObject.id is 6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43
-
+// the array testCaseExecutions and aggregatedObject.id is 6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43.
+// Options section is optional.
 
 {
   "criteria": {
