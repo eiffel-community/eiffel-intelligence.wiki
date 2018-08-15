@@ -15,7 +15,7 @@ Examples of this endpoint using curl
     curl -X GET -H "Content-type: application/json"  http://localhost:8090/queryAggregatedObject?ID=6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43
 
 # Perform freestyle query on created aggregated object  
-It is possible to query for documents using freestyle queries(plain mongodb queries).  
+It is possible to query for documents using freestyle queries. These freestyle queries are plain mongoDB queries, you can read more about that [here](https://docs.mongodb.com/manual/tutorial/query-documents/).
 
     POST /query
 
