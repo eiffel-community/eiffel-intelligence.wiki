@@ -30,20 +30,18 @@ Examples of this endpoint using curl
 It is possible to query for documents using plain mongodb queries.  
 Examples of such criterias:  
 ``` javascript
-// This returns all objects where the verdict is PASSED
-// and the test case id is either TC5 or TC6. 
+// This returns all objects where the aggregatedObject.id is 6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43
+// or aggregatedObject.gav.groupId is com.mycompany.myproduct
 {
-   "criteria":{
-      "testCaseExecutions.testCase.verdict":"PASSED",
-      "$or":[
-         {
-            "testCaseExecutions.testCase.id":"TC5"
-         },
-         {
-            "testCaseExecutions.testCase.id":"TC6"
-         }
-      ]
-   }
+  "criteria" : {
+    "$or": [
+      { 
+        "aggregatedObject.id": "6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43"
+      }, { 
+        "aggregatedObject.gav.groupId": "com.mycompany.myproduct"
+      }
+    ]
+  }
 }
 ```
 
