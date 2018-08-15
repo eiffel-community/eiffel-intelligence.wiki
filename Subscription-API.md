@@ -1,12 +1,12 @@
 This lists all endpoints available for subscriptions.
 
-|Method|Endpoint             |
-|------|---------------------|
-|POST  |/subscriptions       |
+|Method|Endpoint               |
+|------|-----------------------|
+|POST  |/subscriptions         |
 |GET   |/subscriptions/\<name\>|
-|PUT   |/subscriptions       |
+|PUT   |/subscriptions         |
 |DELETE|/subscriptions/\<name\>|
-|GET   |/subscriptions       |
+|GET   |/subscriptions         |
 
 Example of a subscription:
 ```
@@ -62,9 +62,9 @@ Curl command example
     curl -X POST -H "Content-type: application/json" --data @<path to file> http://<host>:8090/subscriptions
 
 
-## Get subscriptions for the given names separated by comma(,)
+## Get subscriptions for the given names
 
-    Get a single specific subscription or get multiples subscriptions with a comma separated list to the same endpoint
+Get a single specific subscription or get multiples subscriptions with a comma separated list to the same endpoint
 
     GET /subscriptions/<name>
     GET /subscriptions/<name>,<name>,<name>
@@ -81,9 +81,12 @@ Curl command example
 
     curl -X PUT -H "Content-type: application/json"  --data @<path to json file> http://<host>:8090/subscriptions
 
-## Delete subscriptions for the given names separated by comma(,)
+## Delete subscriptions for the given names
+
+Delete a single specific subscription or delete multiples subscriptions with a comma separated list to the same endpoint
 
     DELETE /subscriptions/<name>
+    DELETE /subscriptions/<name>,<name>,<name>
 
 Curl command example
 
