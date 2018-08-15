@@ -7,7 +7,7 @@
 
 ## Check if security is enabled
 
-Returns the json variable 'security' that is set to either true or false 
+Returns the json variable '_security_' that is set to either true or false 
 
     GET /auth
 
