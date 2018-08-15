@@ -1,9 +1,9 @@
-|Method|Endpoint         |
-|------|-----------------|
-|GET   |/auth            |
-|GET   |/auth/login      |
-|GET   |/auth/logout     |
-|GET   |/auth/checkStatus|
+|Method|Endpoint         |Requires Authentication|
+|------|-----------------|-----------------------|
+|GET   |/auth            |no                     |
+|GET   |/auth/login      |yes                    |
+|GET   |/auth/logout     |no                     |
+|GET   |/auth/checkStatus|yes                    |
 
 ## Check if security is enabled
 
