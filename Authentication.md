@@ -13,7 +13,7 @@ Returns the json variable security that is set to either true or false
 
 Curl command
 
-    curl -X GET -H "Content-type: application/json"  http://<host>:8090/auth
+    curl -X GET -H "Content-type: application/json" http://<host>:8090/auth
 
 Example of response body
 
@@ -27,7 +27,7 @@ Upon the first time valid credentials are used the response will contain a 'X-Au
 
 Curl command
 
-    curl -X GET -H "Content-type: application/json"  -u <username>:<password> http://<host>:8090/auth/login
+    curl -X GET -H "Content-type: application/json" -u <username>:<password> http://<host>:8090/auth/login
 
 Example of full response
 
@@ -57,16 +57,22 @@ Removes the current session bound to the client. If 'X-Auth-Token' is used to au
 
 Curl command with session cookie
 
-    curl -X GET -H "Content-type: application/json"  http://<host>:8090/auth/logout
+    curl -X GET -H "Content-type: application/json" http://<host>:8090/auth/logout
 
 Curl command with token
 
-    curl -X GET -H "Content-type: application/json"  -H "X-Auth-Token: <uuid>" http://<host>:8090/auth/logout
+    curl -X GET -H "Content-type: application/json" -H "X-Auth-Token: <uuid>" http://<host>:8090/auth/logout
 
 ## Check if backend is running
+
+An arbitrary endpoint to check if backend is up and running
 
     GET /auth/checkStatus
 
 Curl command
 
-    curl -X GET -H "Content-type: application/json"  http://<host>:8090/auth/checkStatus
+    curl -X GET -H "Content-type: application/json" http://<host>:8090/auth/checkStatus
+
+Example of response body
+
+    Backend server is up and running
