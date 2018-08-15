@@ -8,7 +8,7 @@
 
 ## Create subscriptions
 
-Takes the subscription rules, the name for subscription and the user name of the person registering this subscription and saves the subscription in subscription database. The name needs to be unique.
+Takes the subscription rules, the name for subscription and the user name of the person registering this subscription and saves the subscription in subscription database. The subscription name needs to be unique.
 
     POST /subscriptions
 
