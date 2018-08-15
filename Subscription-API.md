@@ -1,12 +1,10 @@
-This lists all endpoints available for subscriptions.
-
-|Method|Endpoint               |Requires Authentication|
-|------|-----------------------|-----------------------|
-|POST  |/subscriptions         |yes                    |
-|GET   |/subscriptions/\<name\>|no                     |
-|PUT   |/subscriptions         |yes                    |
-|DELETE|/subscriptions/\<name\>|yes                    |
-|GET   |/subscriptions         |no                     |
+|Method|Endpoint               |Authentication|
+|------|-----------------------|--------------|
+|POST  |/subscriptions         |yes           |
+|GET   |/subscriptions/\<name\>|no            |
+|PUT   |/subscriptions         |yes           |
+|DELETE|/subscriptions/\<name\>|yes           |
+|GET   |/subscriptions         |no            |
 
 Example of a subscription:
 ```
