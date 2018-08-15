@@ -1,5 +1,3 @@
-This lists all endpoints available for authentication.
-
 |Method|Endpoint         |
 |------|-----------------|
 |GET   |/auth            |
@@ -9,27 +7,61 @@ This lists all endpoints available for authentication.
 
 ## Check if security is enabled
 
+Returns the json variable security that is set to either true or false 
+
     GET /auth
 
 Curl command
 
     curl -X GET -H "Content-type: application/json"  http://<host>:8090/auth
 
-## Arbitrary login point that returns the name of current user
+Example of response body
+
+    {"security":true}
+
+## Login point that returns the name of current user
+
+Upon the first time valid credentials are used the response will contain a 'X-Auth-Token' header that must be saved and attached to any following calls to endpoints requiring authentication. If the same client connection is used then session cookie is used to authenticate and 'X-Auth-Token' would not be needed in that case.
 
     GET /auth/login
 
 Curl command
 
-    curl -X GET -H "Content-type: application/json"  http://<host>:8090/auth/login
+    curl -X GET -H "Content-type: application/json"  -u <username>:<password> http://<host>:8090/auth/login
+
+Example of full response
+
+````
+< HTTP/1.1 200 
+< X-Content-Type-Options: nosniff
+< X-XSS-Protection: 1; mode=block
+< Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+< Pragma: no-cache
+< Expires: 0
+< X-Frame-Options: DENY
+< X-Auth-Token: 791541ad-67aa-4630-9698-66638e6987c2
+< Set-Cookie: SESSION=NzkxNTQxYWQtNjdhYS00NjMwLTk2OTgtNjY2MzhlNjk4N2My; Path=/; HttpOnly
+< Content-Type: application/json;charset=UTF-8
+< Content-Length: 16
+< Date: Wed, 15 Aug 2018 10:58:23 GMT
+< 
+* Connection #0 to host localhost left intact
+{"user":"myuser"}
+````
 
 ## Delete session of current user
 
+Removes the current session bound to the client. If 'X-Auth-Token' is used to authenticate then the same token needs to be attached when calling the logout endpoint.
+
     GET /auth/logout
 
-Curl command
+Curl command with session cookie
 
     curl -X GET -H "Content-type: application/json"  http://<host>:8090/auth/logout
+
+Curl command with token
+
+    curl -X GET -H "Content-type: application/json"  -H "X-Auth-Token: <uuid>" http://<host>:8090/auth/logout
 
 ## Check if backend is running
 
