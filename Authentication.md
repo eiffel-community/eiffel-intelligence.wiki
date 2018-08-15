@@ -21,7 +21,7 @@ Example of response body
 
 ## Login point that returns the name of current user
 
-Upon the first time valid credentials are used the response will contain a 'X-Auth-Token' header that must be saved and attached to any following calls to endpoints requiring authentication. If the same client connection is used then session cookie is used to authenticate and 'X-Auth-Token' would not be needed in that case.
+Upon the first time valid credentials are used the response will contain an 'X-Auth-Token' header that must be saved and attached to any following calls to endpoints that require authentication. If the same client connection is used then session cookie is used to authenticate and 'X-Auth-Token' would not be needed in that case.
 
     GET /auth/login
 
