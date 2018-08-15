@@ -95,6 +95,8 @@ Curl command example
 
 ## Get all subscriptions
 
+Retrieves all the subscriptions
+
     GET /subscriptions
 
 Curl command example
