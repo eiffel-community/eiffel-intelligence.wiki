@@ -1,7 +1,7 @@
 |Method|Endpoint             |
 |------|---------------------|
 |GET   |/queryAggregatedObject|
-|GET   |/query|
+|POST   |/query|
 |GET   |/queryMissedNotifications|
 
 # Perform query on created aggregated object
@@ -15,21 +15,55 @@ Examples of this endpoint using curl
     curl -X GET -H "Content-type: application/json"  http://localhost:8090/queryAggregatedObject?ID=6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43
 
 # Perform freestyle query on created aggregated object
-    GET /query
+    POST /query
 
-**Query parameters**:  
+**Body (application/json**:  
 
-    request={
-      "criteria" :{
-        "aggregatedObject.id" : "<expectedAggrId>", 
-        "aggregatedObject.gav.groupId" : "com.mycompany.myproduct"
-      }
+    {  
+      "criteria": <[MongoDB query](https://docs.mongodb.com/manual/tutorial/query-documents/)>
     }  
   
 Examples of this endpoint using curl  
  
-    curl -X GET -H "Content-type: application/json"  http://localhost:34911/query?request=%0A%7B%22criteria%22%20%3A%7B%22aggregatedObject.id%22%20%3A%20%226acc3c87-75e0-4b6d-88f5-b1a5d4e62b43%22%2C%20%22aggregatedObject.gav.groupId%22%20%3A%20%22com.mycompany.myproduct%22%7D%7D
+    curl -X POST -H "Content-type: application/json"  --data @Body.json http://localhost:34911/query
+  
+It is possible to query for documents using plain mongodb queries.  
+Examples of such criterias:  
+``` javascript
+// This returns all objects where the verdict is PASSED
+// and the test case id is either TC5 or TC6. 
+{
+   "criteria":{
+      "testCaseExecutions.testCase.verdict":"PASSED",
+      "$or":[
+         {
+            "testCaseExecutions.testCase.id":"TC5"
+         },
+         {
+            "testCaseExecutions.testCase.id":"TC6"
+         }
+      ]
+   }
+}
+```
 
+``` javascript
+// This returns all objects where TC5 succeeded in 
+// the array testCaseExecutions
+
+{
+  {
+    "criteria": {
+      "aggregatedObject.testCaseExecutions": { 
+        "$elemMatch": { 
+          "outcome.conclusion": "SUCCESSFUL", 
+          "outcome.id": "TC5"
+        }
+      }
+    }
+  }
+}
+```
 # Query missed notifications  
     GET /queryMissedNotifications  
   
