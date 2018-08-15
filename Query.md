@@ -14,7 +14,8 @@ Examples of this endpoint using curl
 
     curl -X GET -H "Content-type: application/json"  http://localhost:8090/queryAggregatedObject?ID=6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43
 
-# Perform freestyle query on created aggregated object
+# Perform freestyle query on created aggregated object  
+It is possible to query for documents using freestyle queries(plain mongodb queries).  
     POST /query
 
 **Body (application/json**:  
@@ -26,9 +27,8 @@ Examples of this endpoint using curl
 Examples of this endpoint using curl  
  
     curl -X POST -H "Content-type: application/json"  --data @Body.json http://localhost:34911/query
-  
-It is possible to query for documents using plain mongodb queries.  
-Examples of such criterias:  
+    
+Examples of criterias:  
 ``` javascript
 // This returns all objects where the aggregatedObject.id is 6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43
 // or aggregatedObject.gav.groupId is com.mycompany.myproduct
