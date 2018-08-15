@@ -1,9 +1,11 @@
-|Method|Endpoint         |Requires Authentication|
-|------|-----------------|-----------------------|
-|GET   |/auth            |no                     |
-|GET   |/auth/login      |yes                    |
-|GET   |/auth/logout     |no                     |
-|GET   |/auth/checkStatus|yes                    |
+|Method|Endpoint         |Authentication|
+|------|-----------------|--------------|
+|GET   |/auth            |no            |
+|GET   |/auth/login      |yes           |
+|GET   |/auth/logout     |no            |
+|GET   |/auth/checkStatus|yes           |
+
+Authentication is not a requirement but can be turned on and off in the application properties file with the '_ldap.enabled_' property.
 
 ## Check if security is enabled
 
