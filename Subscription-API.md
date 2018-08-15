@@ -6,11 +6,24 @@
 |DELETE|/subscriptions/\<name\>|yes           |
 |GET   |/subscriptions         |no            |
 
+## Create subscriptions
+
+Takes the subscription rules, the name for subscription and the user name of the person registering this subscription and saves the subscription in subscription database. The name needs to be unique.
+
+    POST /subscriptions
+
+Curl command example
+
+    curl -X POST -H "Content-type: application/json" --data @<path to file> http://<host>:8090/subscriptions
+
 Example of a subscription:
 ```
 [
   {
+    "subscriptionName": "Subscription_Test",
+    "userName": "ABC",
     "created": "2018-08-13",
+    "repeat": false,
     "notificationMeta": "http://127.0.0.1:3000/ei/test_subscription_rest",
     "notificationType": "REST_POST",
     "restPostBodyMediaType": "application/x-www-form-urlencoded",
@@ -20,9 +33,9 @@ Example of a subscription:
         "formvalue": "{parameter: [{ name: 'jsonparams', value : to_string(@) }, { name: 'runpipeline', value : 'mybuildstep' }]}"
       }
     ],
-    "repeat": false,
     "requirements": [
       {
+        "type": "ARTIFACT_1",
         "conditions": [
           {
             "jmespath": "gav.groupId=='com.mycompany.myproduct'"
@@ -30,10 +43,10 @@ Example of a subscription:
           {
             "jmespath": "testCaseExecutions[?testCase.conclusion == 'SUCCESSFUL' && testCase.id=='TC5']"
           }
-        ],
-        "type": "ARTIFACT_1"
+        ]
       },
       {
+        "type": "ARTIFACT_1",
         "conditions": [
           {
             "jmespath": "gav.groupId=='com.mycompany.myproduct'"
@@ -41,24 +54,12 @@ Example of a subscription:
           {
             "jmespath": "testCaseExecutions[?testCaseStartedEventId == '13af4a14-f951-4346-a1ba-624c79f10e98']"
           }
-        ],
-        "type": "ARTIFACT_1"
+        ]
       }
-    ],
-    "subscriptionName": "Subscription_Test",
-    "userName": "ABC"
+    ]
   }
 ]
 ```
-
-## Create subscriptions
-
-    POST /subscriptions
-
-Curl command example
-
-    curl -X POST -H "Content-type: application/json" --data @<path to file> http://<host>:8090/subscriptions
-
 
 ## Get subscriptions for the given names
 
@@ -72,6 +73,8 @@ Curl command example
     curl -X GET -H "Content-type: application/json"  http://<host>:8090/subscriptions/<name>,<name>,<name>
 
 ## Update subscriptions
+
+Modify existing Subscriptions based on subscriptionName.
 
     PUT /subscriptions
 
