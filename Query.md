@@ -16,6 +16,7 @@ Examples of this endpoint using curl
 
 # Perform freestyle query on created aggregated object  
 It is possible to query for documents using freestyle queries(plain mongodb queries).  
+
     POST /query
 
 **Body (application/json**:  
