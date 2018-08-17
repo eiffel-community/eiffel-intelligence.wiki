@@ -17,15 +17,16 @@ This endpoint allows to test the result of a JMESPath expression of an event.
 
     POST /rules/rule-check
 
-**Query parameters:**  
-rule=<[JMESPATH Expression](http://jmespath.org/specification.html#identifiers)>  
-
-**Body (application/json)**  
-<[Eiffel Event](https://github.com/eiffel-community/eiffel)>
-
+**Body (application/json)**
+```javascript
+{
+  "rule": <JMESPATH Expression>,
+  "event" <Eiffel Event>: 
+}
+```
 Examples of this endpoint using curl  
 
-    curl -X POST -H "Content-type:application/json" --data @EiffelArtifactCreatedEvent.json http://localhost:8090/rules/rule-check?rule=%7Bid%3Ameta.id%2Ctype%3Ameta.type%2Ctime%3Ameta.time%2Cgav%3Adata.gav%2CfileInformation%3Adata.fileInformation%2CbuildCommand%3Adata.buildCommand%7D
+    curl -X POST -H "Content-type:application/json" --data @body.json http://localhost:8090/rules/rule-check
 
 For example if we run the following JMESPath expresion:
 ```javascript
