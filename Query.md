@@ -22,7 +22,8 @@ It is possible to query for documents using freestyle queries. These freestyle q
 **Body (application/json**:  
 
     {  
-      "criteria": <MongoDB query>
+      "criteria": <MongoDB query>  
+      "options": <MongoDB query> // This one is optional
     }  
   
 Examples of this endpoint using curl  
