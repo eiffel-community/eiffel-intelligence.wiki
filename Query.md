@@ -19,7 +19,7 @@ It is possible to query for documents using freestyle queries. These freestyle q
 
     POST /query
 
-**Body (application/json**:  
+**Body (application/json)**:  
 
     {  
       "criteria": <MongoDB query>  
