@@ -31,37 +31,39 @@ Examples of this endpoint using curl
     
 Examples of criterias:  
 ``` javascript
-// This returns all objects where the aggregatedObject.id is 6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43
-// or aggregatedObject.gav.groupId is com.mycompany.myproduct  
+// This returns all objects where the aggregatedObject.testCaseExecutions.outcome.id is"TC5"  
+// or aggregatedObject.testCaseExecutions.outcome.id is "TC6" and "aggregatedObject.gav.groupId"  
+// is "com.mycompany.myproduct".
 {
-  "criteria" : {
+  "criteria": {
     "$or": [
-      { 
-        "aggregatedObject.id": "6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43"
-      }, { 
-        "aggregatedObject.gav.groupId": "com.mycompany.myproduct"
+      {
+        "aggregatedObject.testCaseExecutions.outcome.id":"TC5"
+      }, {
+        "aggregatedObject.testCaseExecutions.outcome.id":"TC6"
       }
-    ]
+    ],
+    "aggregatedObject.gav.groupId":"com.mycompany.myproduct"
   }
 }
 ```
 
 ``` javascript
 // This returns all objects where TC5 succeeded in 
-// the array testCaseExecutions and aggregatedObject.id is 6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43.
+// the array testCaseExecutions and aggregatedObject.gav.groupId is "com.mycompany.myproduct".
 // Options section is optional.
 
 {
   "criteria": {
-    "aggregatedObject.testCaseExecutions": { 
-      "$elemMatch": { 
-        "outcome.conclusion": "SUCCESSFUL", 
+    "aggregatedObject.testCaseExecutions": {
+      "$elemMatch": {
+        "outcome.conclusion": "SUCCESSFUL",
         "outcome.id": "TC5"
       }
     }
   },
   "options": {
-    "aggregatedObject.id": "6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43"
+    "aggregatedObject.gav.groupId": "com.mycompany.myproduct"
   }
 }
 
