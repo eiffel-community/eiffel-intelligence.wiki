@@ -65,7 +65,7 @@ Example of a subscription
 ````
 
 Example of a subscription array
-```
+```javascript
 [
   {
     ..Subscription 1..
