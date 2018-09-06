@@ -39,8 +39,8 @@ Example of a subscription
         "conditions": [
           {
            // notice single quotes surrounds the value to be checked
-           // this tells jmespath that this is a constant and not something
-           // from the aggregated object
+           // this tells jmespath that this is a constant and not 
+           // an object from the aggregated object
             "jmespath": "gav.groupId=='com.mycompany.myproduct'"
           },
           {
