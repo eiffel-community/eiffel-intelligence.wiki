@@ -17,7 +17,7 @@ Curl command example
     curl -X POST -H "Content-type: application/json" --data @<path to file> http://<host>:8090/subscriptions
 
 Example of a subscription
-```
+```javascript
 [
   {
     "subscriptionName": "Subscription_Test",
@@ -38,6 +38,9 @@ Example of a subscription
         "type": "ARTIFACT_1",
         "conditions": [
           {
+           // notice single quotes surrounds the value to be checked
+           // this tells jmespath that this is a constant and not something
+           // from the aggregated object
             "jmespath": "gav.groupId=='com.mycompany.myproduct'"
           },
           {
