@@ -32,31 +32,31 @@ Examples of this endpoint using curl
     
 Examples of criterias:  
 ``` javascript
-// This returns all objects where the aggregatedObject.testCaseExecutions.outcome.id is"TC5"  
-// or aggregatedObject.testCaseExecutions.outcome.id is "TC6" and "aggregatedObject.gav.groupId"  
+// This returns all objects where the object.testCaseExecutions.outcome.id is"TC5"  
+// or object.testCaseExecutions.outcome.id is "TC6" and "object.gav.groupId"  
 // is "com.mycompany.myproduct".
 {
   "criteria": {
     "$or": [
       {
-        "aggregatedObject.testCaseExecutions.outcome.id":"TC5"
+        "object.testCaseExecutions.outcome.id":"TC5"
       }, {
-        "aggregatedObject.testCaseExecutions.outcome.id":"TC6"
+        "object.testCaseExecutions.outcome.id":"TC6"
       }
     ],
-    "aggregatedObject.gav.groupId":"com.mycompany.myproduct"
+    "object.gav.groupId":"com.mycompany.myproduct"
   }
 }
 ```
 
 ``` javascript
 // This returns all objects where TC5 succeeded in 
-// the array testCaseExecutions and aggregatedObject.gav.groupId is "com.mycompany.myproduct".
+// the array testCaseExecutions and object.gav.groupId is "com.mycompany.myproduct".
 // Options section is optional.
 
 {
   "criteria": {
-    "aggregatedObject.testCaseExecutions": {
+    "object.testCaseExecutions": {
       "$elemMatch": {
         "outcome.conclusion": "SUCCESSFUL",
         "outcome.id": "TC5"
@@ -64,7 +64,7 @@ Examples of criterias:
     }
   },
   "options": {
-    "aggregatedObject.gav.groupId": "com.mycompany.myproduct"
+    "object.gav.groupId": "com.mycompany.myproduct"
   }
 }
 
