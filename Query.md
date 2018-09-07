@@ -70,8 +70,8 @@ Examples of criterias:
 }
 
 ```
-//NOTE: In "object.testCaseExecutions.outcome.id" the "object" is a key word. It is 
-// replaced dynamically in the code, and is configured in the application.properties file.
+NOTE: In string "object.testCaseExecutions.outcome.id" the term "object" is a key word. It is 
+      replaced dynamically in the code, and is configured in the application.properties file.
 
 # Query missed notifications  
     GET /queryMissedNotifications  
