@@ -70,8 +70,7 @@ Examples of criterias:
 }
 
 ```
-NOTE: In string "object.testCaseExecutions.outcome.id" the term "object" is a key word. It is 
-      replaced dynamically in the code, and is configured in the application.properties file.
+NOTE: It should be noted that "object" is a key word.  It is replaced dynamically in the code, and is configured in the application.properties file. e.g.,In string "object.testCaseExecutions.outcome.id", substring "object" is a key word.
 
 # Query missed notifications  
     GET /queryMissedNotifications  
