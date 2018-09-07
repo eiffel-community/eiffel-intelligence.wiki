@@ -35,8 +35,8 @@ Examples of criterias:
 // This returns all objects where the object.testCaseExecutions.outcome.id is"TC5"  
 // or object.testCaseExecutions.outcome.id is "TC6" and "object.gav.groupId"  
 // is "com.mycompany.myproduct".
-//imp: It should be noted that in "object.testCaseExecutions.outcome.id" the "object" is a key word. It is 
-// replaced dynamically and is configured in the application.properties file. 
+//NOTE: In "object.testCaseExecutions.outcome.id" the "object" is a key word. It is 
+// replaced dynamically in the code, and is configured in the application.properties file. 
 {
   "criteria": {
     "$or": [
