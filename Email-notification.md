@@ -7,6 +7,7 @@ _**Subscription templates can be found [here](https://github.com/Ericsson/eiffel
 ```javascript
 {
   // the name of the subscription to make it easy to search for it
+  // Only numbers,letters and underscore allowed
   "subscriptionName": "Subscription_1",
   // the name of the user creating or updating the subscription
   // this will be overriden by signum if ldap authorization is enabled
