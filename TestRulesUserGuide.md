@@ -209,8 +209,7 @@
    }
 }</pre>
 
-
-    <h4>Inserting a JSON array to aggregated object</h4>
+   <h4>Inserting a JSON array to aggregated object</h4>
     <p>Lets consider that on receiving of EiffelConfidenceLevelModifiedEvent message, confidence levels array should be inserted to the aggregated
         object. Each time such eiffel message comes it should form a new element, and be inserted into aggregated object. Rule example is bellow</p>
     <pre>
@@ -361,7 +360,7 @@
     </details>
 
 
-    <h4>Updating array of JSON objects where the some field is pointing to Eiffel message id</h4>
+   <h4>Updating array of JSON objects where the some field is pointing to Eiffel message id</h4>
 
     <p>Lets consider that on receiving EiffelTestCaseStartedEvent message we need to update the array object, which has
         in the <code>"TEST_CASE_EXECUTION"</code> link type id, that
@@ -490,7 +489,7 @@
     </details>
 
 
-    <h4>Upstream events</h4>
+   <h4>Upstream events</h4>
     <p>Under upstream events to some specified event in Eiffel we mean those event that were processed/issued before or were the cause to
         the specified event, such dependency works via
         <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/the-links-object.md">links</a> mechanism. For example we have
