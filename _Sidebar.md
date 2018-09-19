@@ -23,6 +23,8 @@ Menu
 
 2. [**History Rules**](https://github.com/Ericsson/eiffel-intelligence/wiki/History-rules)
 
+[**Test Rules User Guide**](https://github.com/Ericsson/eiffel-intelligence/wiki/TestRulesUserGuide)
+
 [**Subscriptions**](https://github.com/Ericsson/eiffel-intelligence/wiki/Subscriptions)
 1. [**REST POST notification**](https://github.com/Ericsson/eiffel-intelligence/wiki/REST-POST-notification)
 2. [**Email notification**](https://github.com/Ericsson/eiffel-intelligence/wiki/Email-notification)
