@@ -399,7 +399,7 @@
    "ProcessFunction":null
 }</pre>
     </details>
-    <details>
+   <details>
         <summary>Aggregated object before receiving EiffelTestCaseStartedEvent, click to unfold</summary>
         <pre>
 {
@@ -425,9 +425,9 @@
       "test_suite_name":"Pre-release installation and security verification"
    }
 }</pre>
-    </details>
+     </details>
 
-    <details>
+   <details>
         <summary>EiffelTestCaseStartedEvent, click to unfold</summary>
         <pre>
 {
