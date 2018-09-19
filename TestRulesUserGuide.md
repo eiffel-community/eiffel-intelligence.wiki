@@ -360,9 +360,9 @@
     </details>
 
 
-   <h4>Updating array of JSON objects where the some field is pointing to Eiffel message id</h4>
+  <h4>Updating array of JSON objects where the some field is pointing to Eiffel message id</h4>
 
-    <p>Lets consider that on receiving EiffelTestCaseStartedEvent message we need to update the array object, which has
+   <p>Lets consider that on receiving EiffelTestCaseStartedEvent message we need to update the array object, which has
         in the <code>"TEST_CASE_EXECUTION"</code> link type id, that
         matches aggregated object and the data in that JSON object need to be updated. As a result of applying the rule, field ongoing in aggregated
         object will change the value from <code>{
