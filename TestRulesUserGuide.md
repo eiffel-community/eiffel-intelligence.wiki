@@ -1,7 +1,5 @@
-<label>JMESPath Rules setup</label>
-    </div>
-    <h3>Rule testing mechanism via "Test Rules" GUI inteface</h3>
-    <p>Graphical User interface for rule tesing consists from two panes. Left pane is intended to upload the rule. To do this one will need to chose
+<h3>Rule testing mechanism via "Test Rules" GUI inteface</h3>
+<p>Graphical User interface for rule tesing consists from two panes. Left pane is intended to upload the rule. To do this one will need to chose
         the rule type from dropdown menu, then insert the rule content and upload the rule. Right pane is intended for uploading the Eiffel events.
         After uploading the events one may check the result of applying rules by pressing "Find Aggregated Object" button specifying the UUID of
         this object.
