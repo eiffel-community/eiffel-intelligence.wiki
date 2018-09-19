@@ -377,7 +377,7 @@
             "trigger_event_id":"v46ef19d-20gb-4d2y-h9fa-87dada6kde47"
             }</code>.</p>
 
-    <details>
+   <details>
         <summary>Rules for EiffelTestCaseStartedEvent</summary>
         <pre>
 {
