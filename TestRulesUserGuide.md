@@ -4,7 +4,7 @@
         After uploading the events one may check the result of applying rules by pressing "Find Aggregated Object" button specifying the UUID of
         this object.
     </p>
-![Image](https://www.google.se/imgres?imgurl=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Fe%2Fe9%2FFelis_silvestris_silvestris_small_gradual_decrease_of_quality.png%2F200px-Felis_silvestris_silvestris_small_gradual_decrease_of_quality.png&imgrefurl=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FJPEG&docid=TGmLEuRGx67lkM&tbnid=IbJl3aXHwG8gxM%3A&vet=10ahUKEwjb3s3FmMfdAhVqlYsKHZAoAEkQMwibAigAMAA..i&w=200&h=231&bih=750&biw=1536&q=jpeg&ved=0ahUKEwjb3s3FmMfdAhVqlYsKHZAoAEkQMwibAigAMAA&iact=mrc&uact=8)
+![Image](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Felis_silvestris_silvestris_small_gradual_decrease_of_quality.png/200px-Felis_silvestris_silvestris_small_gradual_decrease_of_quality.png)
 <h3>Introduction</h3>
     <p>JMESPath is a query language for JSON. You can extract and transform elements from a JSON document.
         The result of applying a JMESPath expression against a JSON document will always result in valid JSON,
