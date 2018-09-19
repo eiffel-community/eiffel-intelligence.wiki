@@ -119,9 +119,7 @@
         <li><code>"ProcessRules"</code> - allows modifying of aggregated object obtained after processing of previously mentioned rules.
             This rule will be executed in the end, right before storing the aggregated object to database, has only access to the aggregated object.
         </li>
-        <li><code>"ProcessFunction"</code> - Reserved for future use.</li>
-
-    </ul>
+        <li><code>"ProcessFunction"</code> - Reserved for future use.</li></ul>
 
 
 <h3>The most common operation you would do</h3>
