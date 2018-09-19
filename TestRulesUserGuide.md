@@ -608,8 +608,7 @@
 }
 </pre>
 
-
-    <p>Also note that if you refer to a key that does not exist, a value of null (or the language equivalent of null) is returned.</p>
+   <p>Also note that if you refer to a key that does not exist, a value of null (or the language equivalent of null) is returned.</p>
 
 
 </div>
