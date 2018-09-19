@@ -241,7 +241,7 @@
     </p>
 
 
-    <details>
+   <details>
         <summary>EiffelConfidenceLevelModifiedEvent for example, click to unfold</summary>
         <pre>
 {
@@ -281,7 +281,7 @@
 }</pre>
     </details>
 
-    <details>
+   <details>
         <summary>Aggregated object before receiving EiffelConfidenceLevelModifiedEvent click to unfold</summary>
         <pre>
 {
@@ -316,7 +316,7 @@
 </pre>
     </details>
 
-    <details>
+   <details>
         <summary>Aggregated object after receiving EiffelConfidenceLevelModifiedEvent click to unfold</summary>
         <pre>
 {
