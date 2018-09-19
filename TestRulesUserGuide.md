@@ -9,8 +9,7 @@
             <img class="img-fluid" src="assets/images/GUI_frontend_example.jpg" alt="Test Rules Example" height="500"></img>
         </picture>
     </a>
-
-    <h3>Introduction</h3>
+<h3>Introduction</h3>
     <p>JMESPath is a query language for JSON. You can extract and transform elements from a JSON document.
         The result of applying a JMESPath expression against a JSON document will always result in valid JSON,
         provided there are no errors during the evaluation process.
