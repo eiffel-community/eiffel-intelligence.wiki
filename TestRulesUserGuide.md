@@ -459,7 +459,7 @@
 }</pre>
     </details>
 
-    <details>
+   <details>
         <summary>Aggregated object after receiving EiffelTestCaseStartedEvent, click to unfold</summary>
         <pre>
 {
