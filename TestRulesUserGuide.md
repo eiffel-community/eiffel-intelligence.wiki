@@ -1,18 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="utf-8"/>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
-    <meta name="description" content=""/>
-    <meta name="author" content=""/>
-
-</head>
-<body>
-<div class="container pull-left">
-    <div align="center">
-        <label>JMESPath Rules setup</label>
+<label>JMESPath Rules setup</label>
     </div>
     <h3>Rule testing mechanism via "Test Rules" GUI inteface</h3>
     <p>Graphical User interface for rule tesing consists from two panes. Left pane is intended to upload the rule. To do this one will need to chose
