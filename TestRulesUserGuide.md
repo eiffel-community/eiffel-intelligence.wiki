@@ -399,7 +399,6 @@
    "ProcessFunction":null
 }</pre>
     </details>
-
     <details>
         <summary>Aggregated object before receiving EiffelTestCaseStartedEvent, click to unfold</summary>
         <pre>
@@ -509,7 +508,7 @@
     </p>
 
 
-    <h4>Rule examples with different identifiers that might be used as a reference</h4>
+   <h4>Rule examples with different identifiers that might be used as a reference</h4>
     <pre>
 {
    "TemplateName":"TEST_EXECUTION_1",a
