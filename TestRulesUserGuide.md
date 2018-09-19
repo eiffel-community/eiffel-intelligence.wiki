@@ -124,8 +124,7 @@
     </ul>
 
 
-    <h3>The most common operation you would do</h3>
-
+<h3>The most common operation you would do</h3>
     <h4>Creating new aggregated object from Eiifel event</h4>
     <p>Lets consider that aggregated object should be created on receiving the EiffelArtifactCreated event, and it should form the aggregated object
         from the received event. Aggregated object should contain fields "id", "artifactId", and "temp", where id will be extracted from the received
