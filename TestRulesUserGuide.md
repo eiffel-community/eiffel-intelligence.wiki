@@ -31,7 +31,7 @@
     <p>Lets do some more complicated example on Eiffel event
         where we need to extract the <code>"SUCCESS"</code> from the event. The identifier for such JSON query will be <code>data.value</code></p>
 
-    <h3>Aggregated object</h3>
+<h3>Aggregated object</h3>
     <p>Term "Aggregated object" in Eiffel syntax means composition of several Eiffel events into one big JSON object using a special
         rule mechanism. The main purpose for aggregated object is to create customizable JSON document which could be used later used for
         visualization and better tracing using different visual engines (VE).
