@@ -498,7 +498,7 @@
     </p>
 
 
-    <h4>Downstream events</h4>
+   <h4>Downstream events</h4>
     <p>Under downstream events to some specified event in Eiffel we mean those event that will be issued after or were the outcome to
         the specified event, such dependency works via
         <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/the-links-object.md">links</a> mechanism. For example we have
