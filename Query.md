@@ -74,7 +74,30 @@ Examples of criterias:
 NOTE: It should be noted that "object" is a key word.  It is replaced dynamically in the code, and is configured in the application.properties file. e.g.,In string "object.testCaseExecutions.outcome.id", substring "object" is a key word.
 
 # Query an aggregated object and filter it with specific key
-It is possible to filter the object and return only values with specific key or path. To do this, it is required to add filter condition to the json body. The parameter of filter condition is a JMESPath expression, you can read more about that [here](http://jmespath.org/tutorial.html#pipe-expressions). To filter with only the key or the partial path, it is needed to use "incomplete_path_filter(@, 'some key')". 
+It is possible to filter the object and return only values with specific key or path. To do this, it is required to add filter condition to the json body. The parameter of filter condition is a JMESPath expression, you can read more about that [here](http://jmespath.org/tutorial.html#pipe-expressions). 
+
+Example:
+``` javascript
+// This match an object in the same way as in the previous example. And then filter 
+// it and returns eventId that has a path "aggregatedObject.publications[0].eventId". 
+
+{
+  "criteria": {
+    "object.testCaseExecutions": {
+      "$elemMatch": {
+        "outcome.conclusion": "SUCCESSFUL",
+        "outcome.id": "TC5"
+      }
+    }
+  },
+  "options": {
+    "object.gav.groupId": "com.mycompany.myproduct"
+  },
+  "filter" : "aggregatedObject.publications[0].eventId"
+}
+
+```
+To filter with only the key or the partial path, it is required to use "incomplete_path_filter(@, 'some key')".
 
 Example:
 ``` javascript
