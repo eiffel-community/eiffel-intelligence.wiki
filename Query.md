@@ -72,6 +72,25 @@ Examples of criterias:
 ```
 NOTE: It should be noted that "object" is a key word.  It is replaced dynamically in the code, and is configured in the application.properties file. e.g.,In string "object.testCaseExecutions.outcome.id", substring "object" is a key word.
 
+# Query an aggregated object and filter it with specific key
+It is possible to filter the object and return only values with specific key or path. To do this, it is required to add filter condition to the json body. The parameter of filter condition is a JMESPath expression, you can read more about that [here](http://jmespath.org/tutorial.html#pipe-expressions). To filter with only the key or the partial path, it is needed to use "incomplete_path_filter(@, 'some key')". 
+
+Example:
+``` javascript
+// This finds all objects where groupId is "com.mycompany.myproduct", artifactId is "sub-system" and version is "1.1.0".
+// Then it filters those objects and returns all values that has "svnIdentifier" as a key. 
+
+{
+  "criteria": {
+     "object.gav.groupId":"com.mycompany.myproduct",
+     "object.gav.artifactId":"sub-system",
+     "object.gav.version":"1.1.0"
+	},
+  "filter" : "incomplete_path_filter(@, 'svnIdentifier')"
+}
+
+```
+
 # Query missed notifications  
     GET /queryMissedNotifications  
   
