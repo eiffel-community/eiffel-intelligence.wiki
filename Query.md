@@ -78,8 +78,9 @@ It is possible to filter the object and return only values with specific key or 
 
 Example:
 ``` javascript
-// This finds all objects where groupId is "com.mycompany.myproduct", artifactId is "sub-system" and version is "1.1.0".
-// Then it filters those objects and returns all values that has "svnIdentifier" as a key. 
+// This finds all objects where groupId is "com.mycompany.myproduct", artifactId is 
+// "sub-system" and version is "1.1.0". Then it filters those objects and returns 
+// all values that has "svnIdentifier" as a key. 
 
 {
   "criteria": {
