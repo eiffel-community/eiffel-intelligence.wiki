@@ -71,6 +71,40 @@ Examples of criterias:
 }
 
 ```
+
+```javascript
+// This returns all objects where TC5 succeeded 
+// and are related to JIRA ticket JIRA-1234
+{
+    "criteria": {   
+         "object.testCaseExecutions": {
+             "$elemMatch": {
+                 "outcome.conclusion": "SUCCESSFUL",
+                 "outcome.id": "TC5"
+             }
+         },
+         "$where" : "function() {
+             var searchKey = 'id';
+             var value = 'JIRA-1234';        
+             return searchInObj(obj);
+             function searchInObj(obj){                            
+                 for (var k in obj){           
+                     if (obj[k] == value && k == searchKey) {                     
+                         return true;                        
+                     }
+          
+                     if (isObject(obj[k]) && obj[k] !== null) {              
+                         if (searchInObj(obj[k])) {
+                             return true;
+                         }
+                     }          
+                 }                         
+                 return false;
+             }   
+         }"     
+    }
+}
+```
 NOTE: It should be noted that "object" is a key word.  It is replaced dynamically in the code, and is configured in the application.properties file. e.g.,In string "object.testCaseExecutions.outcome.id", substring "object" is a key word.
 
 # Query an aggregated object and filter it with specific key
