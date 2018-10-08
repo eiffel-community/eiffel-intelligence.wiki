@@ -65,6 +65,9 @@ Example subscriptions
 ````
 
 ```javascript
+// this subscription will trigger a REST POST CALL
+// when an artifact for issue JIRA-1234
+// has passed testcase TC5 successfully
 {
     "created": "2017-07-26",
     "notificationMeta": "http://127.0.0.1:3000/ei/test_subscription_rest",
