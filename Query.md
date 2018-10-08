@@ -83,8 +83,8 @@ Examples of criterias:
                  "outcome.id": "TC5"
              }
          },
-         "$where" : "function() {
-             var searchKey = 'id';
+         "$where" : "function() {\n
+             var searchKey = 'id';\n
              var value = 'JIRA-1234';        
              return searchInObj(obj);
              function searchInObj(obj){                            
