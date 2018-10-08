@@ -72,7 +72,7 @@ Examples of criterias:
 
 ```
 
-```javascript
+```
 // This returns all objects where TC5 succeeded 
 // and are related to JIRA ticket JIRA-1234
 {
@@ -83,8 +83,8 @@ Examples of criterias:
                  "outcome.id": "TC5"
              }
          },
-         "$where" : "function() {\n
-             var searchKey = 'id';\n
+         "$where" : "function() {
+             var searchKey = 'id';
              var value = 'JIRA-1234';        
              return searchInObj(obj);
              function searchInObj(obj){                            
