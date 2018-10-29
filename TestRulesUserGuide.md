@@ -1,62 +1,79 @@
 <h3>Rule testing mechanism via "Test Rules" GUI interface</h3>
-<p>The graphical user interface for testing rules consists of two panes. Left pane is intended to upload the rule. To do this one will need to chose
-        the rule type from dropdown menu, then insert the rule content and upload the rule. Right pane is intended for uploading the Eiffel events.
-        After uploading the events one may check the result of applying rules by pressing "Find Aggregated Object" button specifying the UUID of
-        this object.
-    </p>
-<img src="https://github.com/eiffel-community/eiffel-intelligence-frontend/blob/master/src/main/resources/static/assets/images/GUI_frontend_example.png"> </img>
+<p>The graphical user interface for testing rules consists of two panes. Left pane is intended to upload the rule. To
+    do this one will need to chose
+    the rule type from dropdown menu, then insert the rule content and upload the rule. Right pane is intended for
+    uploading the Eiffel events.
+    After uploading the events one may check the result of applying rules by pressing "Find Aggregated Object" button
+    specifying the UUID of
+    this object.
+</p>
+<img src="https://github.com/eiffel-community/eiffel-intelligence-frontend/blob/master/src/main/resources/static/assets/images/GUI_frontend_example.png">
+</img>
 <h3>Introduction</h3>
-    <p>JMESPath is a query language for JSON. You can extract and transform elements from a JSON document.
-        The result of applying a JMESPath expression against a JSON document will always result in valid JSON,
-        provided there are no errors during the evaluation process.
-        This also means that, with the exception of JMESPath expression types, JMESPath only supports the same types support by JSON:</p>
-    <ul>
-        <li>number (integers and double-precision floating-point format in JSON)</li>
-        <li>string</li>
-        <li>boolean (true or false)</li>
-        <li>array (an ordered, sequence of values)</li>
-        <li>object (an unordered collection of key value pairs)</li>
-        <li>null</li>
-    </ul>
-    <p>Let's go to an example of simple query called identifier. An identifier is the most basic expression and can be used to extract a
-        single element from a JSON object. The return value for an identifier is the value associated with the identifier.
-        If the identifier does not exist in the JSON document, than a null value is returned.
-        Assume that we have such JSON object <code>{"a": {"b": {"c": {"d": "value"}}}}</code> and we need to get the string
-        <code>"value"</code> from object. The JMESPath identifier will be <code>a.b.c.d</code>.
-        <a href="http://jmespath.org/specification.html#identifiers">JMESPath identifier documentation</a>.</p>
-    <p>Lets do some more complicated example on Eiffel event
-        where we need to extract the <code>"SUCCESS"</code> from the event. The identifier for such JSON query will be <code>data.value</code></p>
+<p>JMESPath is a query language for JSON. You can extract and transform elements from a JSON document.
+    The result of applying a JMESPath expression against a JSON document will always result in valid JSON,
+    provided there are no errors during the evaluation process.
+    This also means that, with the exception of JMESPath expression types, JMESPath only supports the same types
+    support by JSON:</p>
+<ul>
+    <li>number (integers and double-precision floating-point format in JSON)</li>
+    <li>string</li>
+    <li>boolean (true or false)</li>
+    <li>array (an ordered, sequence of values)</li>
+    <li>object (an unordered collection of key value pairs)</li>
+    <li>null</li>
+</ul>
+<p>Let's go to an example of simple query called identifier. An identifier is the most basic expression and can be used
+    to extract a
+    single element from a JSON object. The return value for an identifier is the value associated with the identifier.
+    If the identifier does not exist in the JSON document, than a null value is returned.
+    Assume that we have such JSON object <code>{"a": {"b": {"c": {"d": "value"}}}}</code> and we need to get the string
+    <code>"value"</code> from object. The JMESPath identifier will be <code>a.b.c.d</code>.
+    <a href="http://jmespath.org/specification.html#identifiers">JMESPath identifier documentation</a>.</p>
+<p>Lets do some more complicated example on Eiffel event
+    where we need to extract the <code>"SUCCESS"</code> from the event. The identifier for such JSON query will be
+    <code>data.value</code></p>
 
 <h3>Aggregated object</h3>
-    <p>The term "Aggregated object" in Eiffel syntax means a composition of several Eiffel events into one big JSON object using a special
-        rule mechanism. The main purpose for aggregating objects is to create customizable JSON documents which could later be used for
-        visualization and better tracing using different visual engines (VE).
-        Inside the rule mechanism the JMESPath is used for selecting the needed data from Eiffel event and inserting it.</p>
-    <h3>Rule set up</h3>
-    <p>The rules for object aggregation consist of a JSON object with a defined structure inside it. The key in this object is a rule specification and
-        the value is a JMESPath identifier. A separate rule is created for each event type that is going to take part in the creation of the aggregated
-        object. This means that if you want to create your aggregated object from 3 event types and then all other event types are ignored. Each rule might contain some of these keys listed below:</p>
-    <ul>
-        <li><code>"TemplateName"</code> - used for specifying a template group, any string you like to name your template</li>
-        <li><code>"Type"</code> - Eiffel event <a href="https://github.com/Ericsson/eiffel/tree/master/eiffel-vocabulary">type</a>,
-            which will be used to find the matching template while creating the aggregated object.
-            Example: <code>"EiffelConfidenceLevelModifiedEvent"</code>
-        </li>
-        <li><code>"TypeRule"</code> - JMESPath identifier for the location of Eiffel event type in the received Eiffel event. Example: <code>"meta.type"</code>.
-        </li>
-        <li><code>"IdRule"</code> - JMESPath identifier for the location of Eiffel event id in received Eiffel event.
-            Example: <code>"meta.id"</code>.
-        </li>
-        <li><code>"StartEvent"</code> - Denotes to start the object aggregation. If StartEvent is <code>"YES"</code> then it will be the first processed event in the aggregation sequence. If StartEvent is <code>"NO"</code> then the Eiffel event is part of a sequence and will be stored until the sequence has started.
-        </li>
-        <li><code>"MatchIdRules"</code> - Denotes the received event id of the object. Example: <code>"%IdentifyRules_objid%"</code></li>
-        <li><code>"IdentifyRules"</code> - JMESPath identifier of the event id that will be used in the aggregated object. Should produce an JSON array,
-            for example <code>"[meta.id]"</code> which will return the specified field in an array
-            <code>["sb6e51h0-25ch-4dh7-b9sd-876g8e6kde47"]</code>.
-            Another common example is
-            <code>"links | [?type=='CAUSE'].target"</code> which will extract the event id from the <code>links</code> array value of
-            <code>target</code>, where "type" is equal to "CAUSE".
-            Link looks like <code>{"links": [
+<p>The term "Aggregated object" in Eiffel syntax means a composition of several Eiffel events into one big JSON object
+    using a special
+    rule mechanism. The main purpose for aggregating objects is to create customizable JSON documents which could later
+    be used for
+    visualization and better tracing using different visual engines (VE).
+    Inside the rule mechanism the JMESPath is used for selecting the needed data from Eiffel event and inserting it.</p>
+<h3>Rule set up</h3>
+<p>The rules for object aggregation consist of a JSON object with a defined structure inside it. The key in this object
+    is a rule specification and
+    the value is a JMESPath identifier. A separate rule is created for each event type that is going to take part in
+    the creation of the aggregated
+    object. This means that if you want to create your aggregated object from 3 event types and then all other event
+    types are ignored. Each rule might contain some of these keys listed below:</p>
+<ul>
+    <li><code>"TemplateName"</code> - used for specifying a template group, any string you like to name your template</li>
+    <li><code>"Type"</code> - Eiffel event <a href="https://github.com/Ericsson/eiffel/tree/master/eiffel-vocabulary">type</a>,
+        which will be used to find the matching template while creating the aggregated object.
+        Example: <code>"EiffelConfidenceLevelModifiedEvent"</code>
+    </li>
+    <li><code>"TypeRule"</code> - JMESPath identifier for the location of Eiffel event type in the received Eiffel
+        event. Example: <code>"meta.type"</code>.
+    </li>
+    <li><code>"IdRule"</code> - JMESPath identifier for the location of Eiffel event id in received Eiffel event.
+        Example: <code>"meta.id"</code>.
+    </li>
+    <li><code>"StartEvent"</code> - Denotes to start the object aggregation. If StartEvent is <code>"YES"</code> then
+        it will be the first processed event in the aggregation sequence. If StartEvent is <code>"NO"</code> then the
+        Eiffel event is part of a sequence and will be stored until the sequence has started.
+    </li>
+    <li><code>"MatchIdRules"</code> - Denotes the received event id of the object. Example: <code>"%IdentifyRules_objid%"</code></li>
+    <li><code>"IdentifyRules"</code> - JMESPath identifier of the event id that will be used in the aggregated object.
+        Should produce an JSON array,
+        for example <code>"[meta.id]"</code> which will return the specified field in an array
+        <code>["sb6e51h0-25ch-4dh7-b9sd-876g8e6kde47"]</code>.
+        Another common example is
+        <code>"links | [?type=='CAUSE'].target"</code> which will extract the event id from the <code>links</code>
+        array value of
+        <code>target</code>, where "type" is equal to "CAUSE".
+        Link looks like <code>{"links": [
                 {
                 "target": "f37d59a3-069e-4f4c-8cc5-a52e73501a75",
                 "type": "CAUSE"
@@ -66,60 +83,80 @@
                 "type": "ELEMENT"
                 }
                 ] }</code>
-        </li>
-        <li><code>"ExtractionRules"</code> - JSON object of JMESPath identifier(s) which will create or modify the existing data in aggregated object.
-            For example <code>"{confidenceLevels :[{ eventId:meta.id, time:meta.time, name:data.name, value:data.value}]}"</code> will create
-            JSON object "confidenceLevels" and the value of it will be array with 1 JSON element. This JSON object key will be "eventId" and value
-            will be the result of searching for "meta.id" identifier in the received Eiffel event,
-            for example <code>"cfce572b-c3j4-441e-abc9-b62f48080ca2"</code> and so on.
-            Evaluation of specified extraction rules may be such JSON object
-            <code>{"confidenceLevels":[{"eventId":"f37d59a3-069e-4f4c-8cc5-a52e73501a75",
-                "name":"readyForDelivery","time":1481875944272,"value":"SUCCESS"}]}</code> which could be added to the root of aggregated object or
-            to the inner structure of aggregated object depending on MergeResolverRules.
-        </li>
-        <li><code>"MergeResolverRules"</code> - JMESPath identifier of the place where to insert the JSON object form "ExtractionRules".
-            If MergeResolverRules is <code>null</code> ExtractionRules object will be inserted to the root of aggregated object.
-            Other example is <code>"[{NONEPATH:NONE}, {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} ]} ]"</code> which consists from
-            array with two fields, first is expression <code>{NONEPATH:NONE}</code> that <strong>should not exist</strong> in aggregated object,
-            actually it could be any words you like.
-            Second part is <code>{test_suite: [{ test_case : [{ trigger_event_id:meta.id}]}</code> that will form a new JSON object that will be
-            inserted to the aggregated object after evaluation of "meta.id".
-            Another example could be insertion of object obtained in "ExtractionRules" to the array element that has <code>trigger_event_id</code>
-            matching the event id target field from incoming event "TEST_CASE_EXECUTION" link JSON object.
-        </li>
-        <li><code>"HistoryIdentifyRules"</code> - JMESPath identifier of event id that will be used in aggregated object for internal composition,
-            same
-            attitude as to "IdentifyRules".
-        </li>
-        <li><code>"HistoryExtractionRules"</code> - JSON object of JMESPath identifier(s) which will create or modify the existing data in aggregated
-            object for internal composition, same attitude as to "ExtractionRules".
-        </li>
-        <li><code>"HistoryPathRules"</code> - JMESPath identifier of the place where to insert the JSON object form "ExtractionRules" in aggregated
-            object for internal composition, same attitude as to "MergeResolverRules".
-        </li>
-        <li><code>"DownstreamIdentifyRules"</code> - JMESPath identifier of event id that will be used in aggregated object for external composition,
-            same attitude as to "IdentifyRules".
-        </li>
-        <li><code>"DownstreamExtractionRules"</code> - JSON object of JMESPath identifier(s) which will create or modify the existing data in
-            aggregated object for external composition, same attitude as to "ExtractionRules".
-        </li>
-        <li><code>"DownstreamMergeRules"</code> - JMESPath identifier of the place where to insert the JSON object form "ExtractionRules" in
-            aggregated object for external composition, same attitude as to "MergeResolverRules".
-        </li>
-        <li><code>"ProcessRules"</code> - allows modifying of aggregated object obtained after processing of previously mentioned rules.
-            This rule will be executed in the end, right before storing the aggregated object to database, has only access to the aggregated object.
-        </li>
-        <li><code>"ProcessFunction"</code> - Reserved for future use.</li></ul>
+    </li>
+    <li><code>"ExtractionRules"</code> - JSON object of JMESPath identifier(s) which will create or modify the existing
+        data in aggregated object.
+        For example <code>"{confidenceLevels :[{ eventId:meta.id, time:meta.time, name:data.name, value:data.value}]}"</code>
+        will create
+        JSON object "confidenceLevels" and the value of it will be array with 1 JSON element. This JSON object key will
+        be "eventId" and value
+        will be the result of searching for "meta.id" identifier in the received Eiffel event,
+        for example <code>"cfce572b-c3j4-441e-abc9-b62f48080ca2"</code> and so on.
+        Evaluation of specified extraction rules may be such JSON object
+        <code>{"confidenceLevels":[{"eventId":"f37d59a3-069e-4f4c-8cc5-a52e73501a75",
+                "name":"readyForDelivery","time":1481875944272,"value":"SUCCESS"}]}</code> which could be added to the
+        root of aggregated object or
+        to the inner structure of aggregated object depending on MergeResolverRules.
+    </li>
+    <li><code>"MergeResolverRules"</code> - JMESPath identifier of the place where to insert the JSON object form
+        "ExtractionRules".
+        If MergeResolverRules is <code>null</code> ExtractionRules object will be inserted to the root of aggregated
+        object.
+        Other example is <code>"[{NONEPATH:NONE}, {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} ]} ]"</code>
+        which consists from
+        array with two fields, first is expression <code>{NONEPATH:NONE}</code> that <strong>should not exist</strong>
+        in aggregated object,
+        actually it could be any words you like.
+        Second part is <code>{test_suite: [{ test_case : [{ trigger_event_id:meta.id}]}</code> that will form a new
+        JSON object that will be
+        inserted to the aggregated object after evaluation of "meta.id".
+        Another example could be insertion of object obtained in "ExtractionRules" to the array element that has <code>trigger_event_id</code>
+        matching the event id target field from incoming event "TEST_CASE_EXECUTION" link JSON object.
+    </li>
+    <li><code>"HistoryIdentifyRules"</code> - JMESPath identifier of event id that will be used in aggregated object
+        for internal composition,
+        same
+        attitude as to "IdentifyRules".
+    </li>
+    <li><code>"HistoryExtractionRules"</code> - JSON object of JMESPath identifier(s) which will create or modify the
+        existing data in aggregated
+        object for internal composition, same attitude as to "ExtractionRules".
+    </li>
+    <li><code>"HistoryPathRules"</code> - JMESPath identifier of the place where to insert the JSON object form
+        "ExtractionRules" in aggregated
+        object for internal composition, same attitude as to "MergeResolverRules".
+    </li>
+    <li><code>"DownstreamIdentifyRules"</code> - JMESPath identifier of event id that will be used in aggregated object
+        for external composition,
+        same attitude as to "IdentifyRules".
+    </li>
+    <li><code>"DownstreamExtractionRules"</code> - JSON object of JMESPath identifier(s) which will create or modify
+        the existing data in
+        aggregated object for external composition, same attitude as to "ExtractionRules".
+    </li>
+    <li><code>"DownstreamMergeRules"</code> - JMESPath identifier of the place where to insert the JSON object form
+        "ExtractionRules" in
+        aggregated object for external composition, same attitude as to "MergeResolverRules".
+    </li>
+    <li><code>"ProcessRules"</code> - allows modifying of aggregated object obtained after processing of previously
+        mentioned rules.
+        This rule will be executed in the end, right before storing the aggregated object to database, has only access
+        to the aggregated object.
+    </li>
+    <li><code>"ProcessFunction"</code> - Reserved for future use.</li>
+</ul>
 
 
 <h3>The most common operation you would do</h3>
-    <h4>Creating new aggregated object from Eiifel event</h4>
-    <p>Lets consider that aggregated object should be created on receiving the EiffelArtifactCreated event, and it should form the aggregated object
-        from the received event. Aggregated object should contain fields "id", "artifactId", and "temp", where id will be extracted from the received
-        event field "id", artifactId will be extracted from the this event too and temp will be set to true.</p>
-    <details>
-        <summary>EiffelArtifactCreatedEvent example, click to unfold</summary>
-        <pre>
+<h4>Creating new aggregated object from Eiifel event</h4>
+<p>Lets consider that aggregated object should be created on receiving the EiffelArtifactCreated event, and it should
+    form the aggregated object
+    from the received event. Aggregated object should contain fields "id", "artifactId", and "temp", where id will be
+    extracted from the received
+    event field "id", artifactId will be extracted from the this event too and temp will be set to true.</p>
+<details>
+    <summary>EiffelArtifactCreatedEvent example, click to unfold</summary>
+    <pre>
 {
    "meta":{
       "id":"66208918-4422-42cb-a0bf-17b15d1043d2",
@@ -170,10 +207,10 @@
 
    ]
 }</pre>
-    </details>
-    <p>So we need to form a set of basic rules for Eiffel event that will fulfill our aggregated object.
-        Keep in mind that we are adding to the root of aggregated object so no need to specify MergeResolverRules.</p>
-    <pre>
+</details>
+<p>So we need to form a set of basic rules for Eiffel event that will fulfill our aggregated object.
+    Keep in mind that we are adding to the root of aggregated object so no need to specify MergeResolverRules.</p>
+<pre>
 {
    "TemplateName":"ARTIFACT_1",
    "Type":"EiffelArtifactCreatedEvent",
@@ -187,8 +224,8 @@
    "ExtractionRules":"{ id : meta.id, artifactId : data.gav.artifactId, temp : `\"true\"` }"
 }
 </pre>
-    And aggregated object is bellow
-    <pre>
+And aggregated object is bellow
+<pre>
 {
    "_id":"b46ef12d-25gb-4d7y-b9fd-8763re66de47",
    "aggregatedObject":{
@@ -199,10 +236,12 @@
    }
 }</pre>
 
-   <h4>Inserting a JSON array to aggregated object</h4>
-    <p>Lets consider that on receiving of EiffelConfidenceLevelModifiedEvent message, confidence levels array should be inserted to the aggregated
-        object. Each time such eiffel message comes it should form a new element, and be inserted into aggregated object. Rule example is bellow</p>
-    <pre>
+<h4>Inserting a JSON array to aggregated object</h4>
+<p>Lets consider that on receiving of EiffelConfidenceLevelModifiedEvent message, confidence levels array should be
+    inserted to the aggregated
+    object. Each time such eiffel message comes it should form a new element, and be inserted into aggregated object.
+    Rule example is bellow</p>
+<pre>
 {
    "TemplateName":"ARTIFACT_1",
    "Type":"EiffelConfidenceLevelModifiedEvent",
@@ -216,24 +255,32 @@
    "ExtractionRules":"{ eventId:meta.id, time:meta.time, name:data.name, value:data.value }",
    "MergeResolverRules":"[ {NONEPATH:NONE}, {confidenceLevels: [{ eventId: meta.id }]} ]"
 }</pre>
-    <p>In received EiffelConfidenceLevelModifiedEvent message the aggregated object <code>"id"</code> is located in <code>links</code> object where
-        array is located. Each element of array is valid JSON object. There are key-value pairs in this array, and in one of those there is a key
-        <code>"type"</code> and value is
-        <code>"SUBJECT"</code> and we need to extract the value of <code>"target"</code> which will be our id for aggreagated object.
-        Such identifier for that is placed in <code>"IdentifyRules":"links | [?type=='SUBJECT'].target"</code>.
-        At this point we know the needed aggregated object id and now we need to specify the desired location for confidence level information.
-        Lets move the data obtained in "ExtractionRules" under <code>"confidenceLevels"</code> key in the root of aggregated object and the value
-        of it should be array. The identifier for such expression will be <code>{confidenceLevels: [{ eventId: meta.id }]}</code>. To insert the
-        new element to array we need to provide the expression that not will be found in the existing aggregated object (if provided identifier will
-        be found in aggregated object, it will modify the existing element). in our case <code>{NONEPATH:NONE}</code> do not exist in aggregated
-        object and we can use it. The correct expression will be
-        <code>"MergeResolverRules":"[ {NONEPATH:NONE}, {confidenceLevels: [{ eventId: meta.id }]} ]"</code>.
-    </p>
+<p>In received EiffelConfidenceLevelModifiedEvent message the aggregated object <code>"id"</code> is located in <code>links</code>
+    object where
+    array is located. Each element of array is valid JSON object. There are key-value pairs in this array, and in one
+    of those there is a key
+    <code>"type"</code> and value is
+    <code>"SUBJECT"</code> and we need to extract the value of <code>"target"</code> which will be our id for
+    aggreagated object.
+    Such identifier for that is placed in <code>"IdentifyRules":"links | [?type=='SUBJECT'].target"</code>.
+    At this point we know the needed aggregated object id and now we need to specify the desired location for
+    confidence level information.
+    Lets move the data obtained in "ExtractionRules" under <code>"confidenceLevels"</code> key in the root of
+    aggregated object and the value
+    of it should be array. The identifier for such expression will be <code>{confidenceLevels: [{ eventId: meta.id }]}</code>.
+    To insert the
+    new element to array we need to provide the expression that not will be found in the existing aggregated object (if
+    provided identifier will
+    be found in aggregated object, it will modify the existing element). in our case <code>{NONEPATH:NONE}</code> do
+    not exist in aggregated
+    object and we can use it. The correct expression will be
+    <code>"MergeResolverRules":"[ {NONEPATH:NONE}, {confidenceLevels: [{ eventId: meta.id }]} ]"</code>.
+</p>
 
 
-   <details>
-        <summary>EiffelConfidenceLevelModifiedEvent for example, click to unfold</summary>
-        <pre>
+<details>
+    <summary>EiffelConfidenceLevelModifiedEvent for example, click to unfold</summary>
+    <pre>
 {
    "links":[
       {
@@ -269,11 +316,11 @@
       "name":"performance"
    }
 }</pre>
-    </details>
+</details>
 
-   <details>
-        <summary>Aggregated object before receiving EiffelConfidenceLevelModifiedEvent click to unfold</summary>
-        <pre>
+<details>
+    <summary>Aggregated object before receiving EiffelConfidenceLevelModifiedEvent click to unfold</summary>
+    <pre>
 {
    "_id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
    "aggregatedObject":{
@@ -304,11 +351,11 @@
    }
 }
 </pre>
-    </details>
+</details>
 
-   <details>
-        <summary>Aggregated object after receiving EiffelConfidenceLevelModifiedEvent click to unfold</summary>
-        <pre>
+<details>
+    <summary>Aggregated object after receiving EiffelConfidenceLevelModifiedEvent click to unfold</summary>
+    <pre>
 {
    "_id":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
    "aggregatedObject":{
@@ -347,29 +394,30 @@
    }
 }
 </pre>
-    </details>
+</details>
 
 
-  <h4>Updating array of JSON objects where the some field is pointing to Eiffel message id</h4>
+<h4>Updating array of JSON objects where the some field is pointing to Eiffel message id</h4>
 
-   <p>Lets consider that on receiving EiffelTestCaseStartedEvent message we need to update the array object, which has
-        in the <code>"TEST_CASE_EXECUTION"</code> link type id, that
-        matches aggregated object and the data in that JSON object need to be updated. As a result of applying the rule, field ongoing in aggregated
-        object will change the value from <code>{
+<p>Lets consider that on receiving EiffelTestCaseStartedEvent message we need to update the array object, which has
+    in the <code>"TEST_CASE_EXECUTION"</code> link type id, that
+    matches aggregated object and the data in that JSON object need to be updated. As a result of applying the rule,
+    field ongoing in aggregated
+    object will change the value from <code>{
             "ongoing":"false",
             "test_data":null,
             "trigger_event_id":"v46ef19d-20gb-4d2y-h9fa-87dada6kde47"
             }</code>
-        to
-        <code>{
+    to
+    <code>{
             "ongoing":"true",
             "test_data":null,
             "trigger_event_id":"v46ef19d-20gb-4d2y-h9fa-87dada6kde47"
             }</code>.</p>
 
-   <details>
-        <summary>Rules for EiffelTestCaseStartedEvent</summary>
-        <pre>
+<details>
+    <summary>Rules for EiffelTestCaseStartedEvent</summary>
+    <pre>
 {
    "TemplateName":"TEST_EXECUTION_1",
    "Type":"EiffelTestCaseStartedEvent",
@@ -388,10 +436,10 @@
    "ProcessRules":null,
    "ProcessFunction":null
 }</pre>
-    </details>
-   <details>
-        <summary>Aggregated object before receiving EiffelTestCaseStartedEvent, click to unfold</summary>
-        <pre>
+</details>
+<details>
+    <summary>Aggregated object before receiving EiffelTestCaseStartedEvent, click to unfold</summary>
+    <pre>
 {
    "_id":"b46ef12d-25gb-4d7y-b9fd-8763re66de47",
    "aggregatedObject":{
@@ -415,11 +463,11 @@
       "test_suite_name":"Pre-release installation and security verification"
    }
 }</pre>
-     </details>
+</details>
 
-   <details>
-        <summary>EiffelTestCaseStartedEvent, click to unfold</summary>
-        <pre>
+<details>
+    <summary>EiffelTestCaseStartedEvent, click to unfold</summary>
+    <pre>
 {
    "meta":{
       "type":"EiffelTestCaseStartedEvent",
@@ -447,11 +495,11 @@
       }
    ]
 }</pre>
-    </details>
+</details>
 
-   <details>
-        <summary>Aggregated object after receiving EiffelTestCaseStartedEvent, click to unfold</summary>
-        <pre>
+<details>
+    <summary>Aggregated object after receiving EiffelTestCaseStartedEvent, click to unfold</summary>
+    <pre>
 {
    "_id":"b46ef12d-25gb-4d7y-b9fd-8763re66de47",
    "aggregatedObject":{
@@ -475,31 +523,37 @@
       "test_suite_name":"Pre-release installation and security verification"
    }
 }</pre>
-    </details>
+</details>
 
 
-   <h4>Upstream events</h4>
-    <p>Under upstream events to some specified event in Eiffel we mean those event that were processed/issued before or were the cause to
-        the specified event, such dependency works via
-        <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/the-links-object.md">links</a> mechanism. For example we have
-        EiffelSourceChangeCreatedEvent,
-        EiffelSourceChangeSubmittedEvent, EiffelArtifactCreatedEvent, EiffelArtifactPublishedEvent, so the upstream event for
-        EiffelArtifactCreatedEvent will be EiffelSourceChangeCreatedEvent andEiffelSourceChangeSubmittedEvent.
-    </p>
+<h4>Upstream events</h4>
+<p>Under upstream events to some specified event in Eiffel we mean those event that were processed/issued before or
+    were the cause to
+    the specified event, such dependency works via
+    <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/the-links-object.md">links</a>
+    mechanism. For example we have
+    EiffelSourceChangeCreatedEvent,
+    EiffelSourceChangeSubmittedEvent, EiffelArtifactCreatedEvent, EiffelArtifactPublishedEvent, so the upstream event
+    for
+    EiffelArtifactCreatedEvent will be EiffelSourceChangeCreatedEvent andEiffelSourceChangeSubmittedEvent.
+</p>
 
 
-   <h4>Downstream events</h4>
-    <p>Under downstream events to some specified event in Eiffel we mean those event that will be issued after or were the outcome to
-        the specified event, such dependency works via
-        <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/the-links-object.md">links</a> mechanism. For example we have
-        EiffelSourceChangeCreatedEvent,
-        EiffelSourceChangeSubmittedEvent, EiffelArtifactCreatedEvent, EiffelArtifactPublishedEvent, so the downstream event for
-        EiffelArtifactCreatedEvent will be EiffelArtifactPublishedEvent.
-    </p>
+<h4>Downstream events</h4>
+<p>Under downstream events to some specified event in Eiffel we mean those event that will be issued after or were the
+    outcome to
+    the specified event, such dependency works via
+    <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/the-links-object.md">links</a>
+    mechanism. For example we have
+    EiffelSourceChangeCreatedEvent,
+    EiffelSourceChangeSubmittedEvent, EiffelArtifactCreatedEvent, EiffelArtifactPublishedEvent, so the downstream event
+    for
+    EiffelArtifactCreatedEvent will be EiffelArtifactPublishedEvent.
+</p>
 
 
-   <h4>Rule examples with different identifiers that might be used as a reference</h4>
-    <pre>
+<h4>Rule examples with different identifiers that might be used as a reference</h4>
+<pre>
 {
    "TemplateName":"TEST_EXECUTION_1",a
    "Type":"EiffelTestCaseTriggeredEvent",
@@ -598,9 +652,5 @@
 }
 </pre>
 
-   <p>Also note that if you refer to a key that does not exist, a value of null (or the language equivalent of null) is returned.</p>
-
-
-</div>
-</body>
-</html>
+<p>Also note that if you refer to a key that does not exist, a value of null (or the language equivalent of null) is
+    returned.</p>
