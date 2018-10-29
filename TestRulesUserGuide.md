@@ -85,62 +85,63 @@
                 ] }</code>
     </li>
     <li><code>"ExtractionRules"</code> - JSON object of JMESPath identifier(s) which will create or modify the existing
-        data in aggregated object.
+        data in the aggregated object.
         For example <code>"{confidenceLevels :[{ eventId:meta.id, time:meta.time, name:data.name, value:data.value}]}"</code>
         will create
-        JSON object "confidenceLevels" and the value of it will be array with 1 JSON element. This JSON object key will
-        be "eventId" and value
+        JSON object "confidenceLevels" and the value of it will be an array with 1 JSON element. This JSON object key
+        will
+        be "eventId" and the value
         will be the result of searching for "meta.id" identifier in the received Eiffel event,
         for example <code>"cfce572b-c3j4-441e-abc9-b62f48080ca2"</code> and so on.
-        Evaluation of specified extraction rules may be such JSON object
+        The result of the above specified extraction rules could look something like the following JSON object
         <code>{"confidenceLevels":[{"eventId":"f37d59a3-069e-4f4c-8cc5-a52e73501a75",
                 "name":"readyForDelivery","time":1481875944272,"value":"SUCCESS"}]}</code> which could be added to the
-        root of aggregated object or
-        to the inner structure of aggregated object depending on MergeResolverRules.
+        root of the aggregated object or
+        to the inner structure of the aggregated object depending on MergeResolverRules.
     </li>
-    <li><code>"MergeResolverRules"</code> - JMESPath identifier of the place where to insert the JSON object form
+    <li><code>"MergeResolverRules"</code> - JMESPath identifier of the place to insert the JSON object from
         "ExtractionRules".
-        If MergeResolverRules is <code>null</code> ExtractionRules object will be inserted to the root of aggregated
+        If MergeResolverRules is <code>null</code> ExtractionRules object will be inserted to the root of the
+        aggregated
         object.
-        Other example is <code>"[{NONEPATH:NONE}, {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} ]} ]"</code>
-        which consists from
-        array with two fields, first is expression <code>{NONEPATH:NONE}</code> that <strong>should not exist</strong>
-        in aggregated object,
-        actually it could be any words you like.
+        An example is <code>"[{NONEPATH:NONE}, {test_suite: [{ test_case : [{ trigger_event_id:meta.id}]} ]} ]"</code>
+        which consists of an
+        array with two fields, first is the expression <code>{NONEPATH:NONE}</code> that <strong>should not exist</strong>
+        in the aggregated object,
+        it could be any words you like.
         Second part is <code>{test_suite: [{ test_case : [{ trigger_event_id:meta.id}]}</code> that will form a new
         JSON object that will be
         inserted to the aggregated object after evaluation of "meta.id".
-        Another example could be insertion of object obtained in "ExtractionRules" to the array element that has <code>trigger_event_id</code>
+        Another example could be inserting the object obtained in "ExtractionRules" to the array element that has <code>trigger_event_id</code>
         matching the event id target field from incoming event "TEST_CASE_EXECUTION" link JSON object.
     </li>
-    <li><code>"HistoryIdentifyRules"</code> - JMESPath identifier of event id that will be used in aggregated object
-        for internal composition,
-        same
-        attitude as to "IdentifyRules".
+    <li><code>"HistoryIdentifyRules"</code> - JMESPath identifier of event id that will be used in the aggregated
+        object
+        for internal composition. Follows the same instructions as "IdentifyRules".
     </li>
     <li><code>"HistoryExtractionRules"</code> - JSON object of JMESPath identifier(s) which will create or modify the
-        existing data in aggregated
-        object for internal composition, same attitude as to "ExtractionRules".
+        existing data in the aggregated
+        object for internal composition. Follows the same instructions as "ExtractionRules".
     </li>
     <li><code>"HistoryPathRules"</code> - JMESPath identifier of the place where to insert the JSON object form
-        "ExtractionRules" in aggregated
-        object for internal composition, same attitude as to "MergeResolverRules".
+        "ExtractionRules" in the aggregated
+        object for internal composition. Follows the same instructions as "MergeResolverRules".
     </li>
-    <li><code>"DownstreamIdentifyRules"</code> - JMESPath identifier of event id that will be used in aggregated object
-        for external composition,
-        same attitude as to "IdentifyRules".
+    <li><code>"DownstreamIdentifyRules"</code> - JMESPath identifier of event id that will be used in the aggregated
+        object
+        for external composition. Follows the same instructions as "IdentifyRules".
     </li>
     <li><code>"DownstreamExtractionRules"</code> - JSON object of JMESPath identifier(s) which will create or modify
         the existing data in
-        aggregated object for external composition, same attitude as to "ExtractionRules".
+        the aggregated object for external composition. Follows the same instructions as "ExtractionRules".
     </li>
     <li><code>"DownstreamMergeRules"</code> - JMESPath identifier of the place where to insert the JSON object form
         "ExtractionRules" in
-        aggregated object for external composition, same attitude as to "MergeResolverRules".
+        the aggregated object for external composition. Follows the same instructions as "MergeResolverRules".
     </li>
-    <li><code>"ProcessRules"</code> - allows modifying of aggregated object obtained after processing of previously
+    <li><code>"ProcessRules"</code> - Allows modifying of the aggregated object obtained after processing of previously
         mentioned rules.
-        This rule will be executed in the end, right before storing the aggregated object to database, has only access
+        This rule will be executed in the end, right before storing the aggregated object to database, only has access
         to the aggregated object.
     </li>
     <li><code>"ProcessFunction"</code> - Reserved for future use.</li>
