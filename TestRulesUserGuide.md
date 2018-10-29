@@ -33,10 +33,9 @@
         visualization and better tracing using different visual engines (VE).
         Inside the rule mechanism the JMESPath is used for selecting the needed data from Eiffel event and inserting it.</p>
     <h3>Rule set up</h3>
-    <p>Rules for object aggregation consist from JSON object with a defined structure inside it. Key in this object is rule specification and
-        value is JMESPath identifier. Separate rule is created for each event type that is going to take participation in creating of aggregated
-        object. This means that if you want to create your aggregated object from 3 event types and all rest event types discard, you will need 3
-        set of rules. Each rule might contain some of these keys, that have not null or empty values. Explicit list of rule keys are bellow:</p>
+    <p>Rules for object aggregation consist of a JSON object with a defined structure inside it. The key in this object is a rule specification and
+        the value is a JMESPath identifier. A separate rule is created for each event type that is going to take part in the creation of the aggregated
+        object. This means that if you want to create your aggregated object from 3 event types and then all other event types are ignored. Each rule might contain some of these keys listed below:</p>
     <ul>
         <li><code>"TemplateName"</code> - used for specifying a template group, any string you like to name your template</li>
         <li><code>"Type"</code> - Eiffel event <a href="https://github.com/Ericsson/eiffel/tree/master/eiffel-vocabulary">type</a>,
