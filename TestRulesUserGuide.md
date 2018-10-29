@@ -33,35 +33,30 @@
         visualization and better tracing using different visual engines (VE).
         Inside the rule mechanism the JMESPath is used for selecting the needed data from Eiffel event and inserting it.</p>
     <h3>Rule set up</h3>
-    <p>Rules for object aggregation consist of a JSON object with a defined structure inside it. The key in this object is a rule specification and
+    <p>The rules for object aggregation consist of a JSON object with a defined structure inside it. The key in this object is a rule specification and
         the value is a JMESPath identifier. A separate rule is created for each event type that is going to take part in the creation of the aggregated
         object. This means that if you want to create your aggregated object from 3 event types and then all other event types are ignored. Each rule might contain some of these keys listed below:</p>
     <ul>
         <li><code>"TemplateName"</code> - used for specifying a template group, any string you like to name your template</li>
         <li><code>"Type"</code> - Eiffel event <a href="https://github.com/Ericsson/eiffel/tree/master/eiffel-vocabulary">type</a>,
-            which will be used to find the the matching template while creating aggregated object.
+            which will be used to find the matching template while creating the aggregated object.
             Example: <code>"EiffelConfidenceLevelModifiedEvent"</code>
         </li>
-        <li><code>"TypeRule"</code> - JMESPath identifier for the location of Eiffel event type in received Eiffel event. This value is similar among
-            the one <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/versioning.md">Eiffel version</a>.
-            Example: <code>"meta.type"</code>.
+        <li><code>"TypeRule"</code> - JMESPath identifier for the location of Eiffel event type in the received Eiffel event. Example: <code>"meta.type"</code>.
         </li>
-        <li><code>"IdRule"</code> - JMESPath identifier for the location of Eiffel event id in received Eiffel event. This value is similar among
-            the one <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/versioning.md">Eiffel version</a>.
+        <li><code>"IdRule"</code> - JMESPath identifier for the location of Eiffel event id in received Eiffel event.
             Example: <code>"meta.id"</code>.
         </li>
-        <li><code>"StartEvent"</code> - denotes to start the object aggregation. If StartEvent is <code>"YES"</code> then it will be first
-            processed event in the aggregation sequence. If StartEvent is <code>"NO"</code> then Eiffel event will wait in queue till start event did
-            not come.
+        <li><code>"StartEvent"</code> - Denotes to start the object aggregation. If StartEvent is <code>"YES"</code> then it will be the first processed event in the aggregation sequence. If StartEvent is <code>"NO"</code> then the Eiffel event is part of a sequence and will be stored until the sequence has started.
         </li>
-        <li><code>"MatchIdRules"</code> - denotes the received event id of the object, example <code>"%IdentifyRules_objid%"</code></li>
-        <li><code>"IdentifyRules"</code> - JMESPath identifier of event id that will be used in aggregated object. Should produce an JSON array,
-            for example <code>"[meta.id]"</code> which will return the specified field in array
+        <li><code>"MatchIdRules"</code> - Denotes the received event id of the object. Example: <code>"%IdentifyRules_objid%"</code></li>
+        <li><code>"IdentifyRules"</code> - JMESPath identifier of the event id that will be used in the aggregated object. Should produce an JSON array,
+            for example <code>"[meta.id]"</code> which will return the specified field in an array
             <code>["sb6e51h0-25ch-4dh7-b9sd-876g8e6kde47"]</code>.
-            And other common example is
-            <code>"links | [?type=='CAUSE'].target"</code> which will extract the event id from <code>links</code> array value of
-            <code>target</code>, where "type" is equal "CAUSE".
-            Links look like <code>{"links": [
+            Another common example is
+            <code>"links | [?type=='CAUSE'].target"</code> which will extract the event id from the <code>links</code> array value of
+            <code>target</code>, where "type" is equal to "CAUSE".
+            Link looks like <code>{"links": [
                 {
                 "target": "f37d59a3-069e-4f4c-8cc5-a52e73501a75",
                 "type": "CAUSE"
