@@ -28,8 +28,8 @@
         where we need to extract the <code>"SUCCESS"</code> from the event. The identifier for such JSON query will be <code>data.value</code></p>
 
 <h3>Aggregated object</h3>
-    <p>Term "Aggregated object" in Eiffel syntax means composition of several Eiffel events into one big JSON object using a special
-        rule mechanism. The main purpose for aggregated object is to create customizable JSON document which could be used later used for
+    <p>The term "Aggregated object" in Eiffel syntax means a composition of several Eiffel events into one big JSON object using a special
+        rule mechanism. The main purpose for aggregating objects is to create customizable JSON documents which could later be used for
         visualization and better tracing using different visual engines (VE).
         Inside the rule mechanism the JMESPath is used for selecting the needed data from Eiffel event and inserting it.</p>
     <h3>Rule set up</h3>
