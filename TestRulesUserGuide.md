@@ -149,12 +149,14 @@
 
 
 <h3>The most common operation you would do</h3>
-<h4>Creating new aggregated object from Eiifel event</h4>
-<p>Lets consider that aggregated object should be created on receiving the EiffelArtifactCreated event, and it should
+<h4>Creating new aggregated object from an Eiffel event</h4>
+<p>Lets consider that an aggregated object should be created on receiving the EiffelArtifactCreated event, and it
+    should
     form the aggregated object
-    from the received event. Aggregated object should contain fields "id", "artifactId", and "temp", where id will be
+    from the received event. The aggregated object should contain fields "id", "artifactId", and "temp", where "id"
+    will be
     extracted from the received
-    event field "id", artifactId will be extracted from the this event too and temp will be set to true.</p>
+    event field "id", artifactId will be extracted from the event GAV and temp will be set to true.</p>
 <details>
     <summary>EiffelArtifactCreatedEvent example, click to unfold</summary>
     <pre>
@@ -209,7 +211,7 @@
    ]
 }</pre>
 </details>
-<p>So we need to form a set of basic rules for Eiffel event that will fulfill our aggregated object.
+<p>So we need to form a set of basic rules for the Eiffel event that will fulfill our aggregated object.
     Keep in mind that we are adding to the root of aggregated object so no need to specify MergeResolverRules.</p>
 <pre>
 {
@@ -225,7 +227,7 @@
    "ExtractionRules":"{ id : meta.id, artifactId : data.gav.artifactId, temp : `\"true\"` }"
 }
 </pre>
-And aggregated object is bellow
+And here is the resulting aggregated object.
 <pre>
 {
    "_id":"b46ef12d-25gb-4d7y-b9fd-8763re66de47",
@@ -237,11 +239,12 @@ And aggregated object is bellow
    }
 }</pre>
 
-<h4>Inserting a JSON array to aggregated object</h4>
-<p>Lets consider that on receiving of EiffelConfidenceLevelModifiedEvent message, confidence levels array should be
+<h4>Inserting a JSON array to the aggregated object</h4>
+<p>Lets consider that on receiving an EiffelConfidenceLevelModifiedEvent message, confidence levels array should be
     inserted to the aggregated
-    object. Each time such eiffel message comes it should form a new element, and be inserted into aggregated object.
-    Rule example is bellow</p>
+    object. Each time such an eiffel message is received it should form a new element, and be inserted into aggregated
+    object.
+    Rule example is below.</p>
 <pre>
 {
    "TemplateName":"ARTIFACT_1",
@@ -256,25 +259,27 @@ And aggregated object is bellow
    "ExtractionRules":"{ eventId:meta.id, time:meta.time, name:data.name, value:data.value }",
    "MergeResolverRules":"[ {NONEPATH:NONE}, {confidenceLevels: [{ eventId: meta.id }]} ]"
 }</pre>
-<p>In received EiffelConfidenceLevelModifiedEvent message the aggregated object <code>"id"</code> is located in <code>links</code>
+<p>When receiving an EiffelConfidenceLevelModifiedEvent message the aggregated object <code>"id"</code> is located in
+    <code>links</code>
     object where
-    array is located. Each element of array is valid JSON object. There are key-value pairs in this array, and in one
-    of those there is a key
-    <code>"type"</code> and value is
+    array is located. Each element of the array is valid JSON object. There are key-value pairs in this array, and in
+    one
+    of those there should be a key called
+    <code>"type"</code> with value
     <code>"SUBJECT"</code> and we need to extract the value of <code>"target"</code> which will be our id for
-    aggreagated object.
-    Such identifier for that is placed in <code>"IdentifyRules":"links | [?type=='SUBJECT'].target"</code>.
-    At this point we know the needed aggregated object id and now we need to specify the desired location for
+    aggregated object.
+    The identifier described is placed in <code>"IdentifyRules":"links | [?type=='SUBJECT'].target"</code>.
+    At this point we know the needed aggregated object id and now we need to specify the desired location for the
     confidence level information.
-    Lets move the data obtained in "ExtractionRules" under <code>"confidenceLevels"</code> key in the root of
-    aggregated object and the value
-    of it should be array. The identifier for such expression will be <code>{confidenceLevels: [{ eventId: meta.id }]}</code>.
+    Lets move the data obtained in "ExtractionRules" under the <code>"confidenceLevels"</code> key in the root of
+    the aggregated object and the value
+    should be an array. The identifier is expressed as <code>{confidenceLevels: [{ eventId: meta.id }]}</code>.
     To insert the
-    new element to array we need to provide the expression that not will be found in the existing aggregated object (if
-    provided identifier will
-    be found in aggregated object, it will modify the existing element). in our case <code>{NONEPATH:NONE}</code> do
-    not exist in aggregated
-    object and we can use it. The correct expression will be
+    new element to an array we need to provide an expression that won't be found in the existing aggregated object (if
+    the provided identifier is found in the aggregated object, it will modify the existing element). In our case <code>{NONEPATH:NONE}</code>
+    does
+    not exist in the aggregated
+    object so we can use that. The full expression would then be
     <code>"MergeResolverRules":"[ {NONEPATH:NONE}, {confidenceLevels: [{ eventId: meta.id }]} ]"</code>.
 </p>
 
@@ -398,23 +403,15 @@ And aggregated object is bellow
 </details>
 
 
-<h4>Updating array of JSON objects where the some field is pointing to Eiffel message id</h4>
+<h4>Updating an array in JSON objects where the a field is pointing to Eiffel message id</h4>
 
 <p>Lets consider that on receiving EiffelTestCaseStartedEvent message we need to update the array object, which has
     in the <code>"TEST_CASE_EXECUTION"</code> link type id, that
-    matches aggregated object and the data in that JSON object need to be updated. As a result of applying the rule,
-    field ongoing in aggregated
-    object will change the value from <code>{
-            "ongoing":"false",
-            "test_data":null,
-            "trigger_event_id":"v46ef19d-20gb-4d2y-h9fa-87dada6kde47"
-            }</code>
-    to
-    <code>{
-            "ongoing":"true",
-            "test_data":null,
-            "trigger_event_id":"v46ef19d-20gb-4d2y-h9fa-87dada6kde47"
-            }</code>.</p>
+    matches the aggregated object and the data in that JSON object needs to be updated. As a result of applying the
+    rule,
+    the key <code>ongoing</code> in the aggregated
+    object will change the value from <code>"ongoing":"false"</code>
+    to <code>"ongoing":"true"</code>.</p>
 
 <details>
     <summary>Rules for EiffelTestCaseStartedEvent</summary>
@@ -528,22 +525,22 @@ And aggregated object is bellow
 
 
 <h4>Upstream events</h4>
-<p>Under upstream events to some specified event in Eiffel we mean those event that were processed/issued before or
+<p>Upstream events in Eiffel means those events that were processed/issued before or
     were the cause to
-    the specified event, such dependency works via
+    the specified event. Such a connection works via the
     <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/the-links-object.md">links</a>
     mechanism. For example we have
     EiffelSourceChangeCreatedEvent,
-    EiffelSourceChangeSubmittedEvent, EiffelArtifactCreatedEvent, EiffelArtifactPublishedEvent, so the upstream event
+    EiffelSourceChangeSubmittedEvent, EiffelArtifactCreatedEvent, EiffelArtifactPublishedEvent, so the upstream events
     for
     EiffelArtifactCreatedEvent will be EiffelSourceChangeCreatedEvent andEiffelSourceChangeSubmittedEvent.
 </p>
 
 
 <h4>Downstream events</h4>
-<p>Under downstream events to some specified event in Eiffel we mean those event that will be issued after or were the
+<p>Downstream events in Eiffel means those events that will be issued after or were the
     outcome to
-    the specified event, such dependency works via
+    the specified event. Such a connection works via the
     <a href="https://github.com/Ericsson/eiffel/blob/master/eiffel-syntax-and-usage/the-links-object.md">links</a>
     mechanism. For example we have
     EiffelSourceChangeCreatedEvent,
