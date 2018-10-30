@@ -406,7 +406,7 @@ And here is the resulting aggregated object.
 <h4>Updating an array in JSON objects where the a field is pointing to Eiffel message id</h4>
 
 <p>Lets consider that upon receiving an EiffelTestCaseStartedEvent message we need to update the aggregated object. The event message has a key <code>"TEST_CASE_EXECUTION"</code> that contains an id that
-    matches the one stated the aggregated object and the data in that JSON object needs to be updated. As a result of applying the
+    matches the one stated in the aggregated object and the data in that JSON object needs to be updated. As a result of applying the
     rule,
     the key <code>ongoing</code> in the aggregated
     object will change the value from <code>"ongoing":"false"</code>
