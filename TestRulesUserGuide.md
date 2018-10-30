@@ -47,7 +47,7 @@
     the value is a JMESPath identifier. A separate rule is created for each event type that is going to take part in
     the creation of the aggregated
     object. This means that if you want to create your aggregated object from 3 event types and then all other event
-    types are ignored. Each rule might contain some of these keys listed below:</p>
+    types are ignored. Each rule might contain some of the keys listed below:</p>
 <ul>
     <li><code>"TemplateName"</code> - used for specifying a template group, any string you like to name your template</li>
     <li><code>"Type"</code> - Eiffel event <a href="https://github.com/Ericsson/eiffel/tree/master/eiffel-vocabulary">type</a>,
@@ -150,10 +150,10 @@
 
 <h3>The most common operation you would do</h3>
 <h4>Creating new aggregated object from an Eiffel event</h4>
-<p>Lets consider that an aggregated object should be created on receiving the EiffelArtifactCreated event, and it
+<p>Lets consider that an aggregated object should be created upon receiving the EiffelArtifactCreated event, and it
     should
     form the aggregated object
-    from the received event. The aggregated object should contain fields "id", "artifactId", and "temp", where "id"
+    from the received event. The aggregated object should contain the fields "id", "artifactId", and "temp", where "id"
     will be
     extracted from the received
     event field "id", artifactId will be extracted from the event GAV and temp will be set to true.</p>
@@ -240,9 +240,9 @@ And here is the resulting aggregated object.
 }</pre>
 
 <h4>Inserting a JSON array to the aggregated object</h4>
-<p>Lets consider that on receiving an EiffelConfidenceLevelModifiedEvent message, confidence levels array should be
+<p>Lets consider that upon receiving an EiffelConfidenceLevelModifiedEvent message, confidence levels array should be
     inserted to the aggregated
-    object. Each time such an eiffel message is received it should form a new element, and be inserted into aggregated
+    object. Each time such an eiffel message is received it should form a new element and be inserted into aggregated
     object.
     Rule example is below.</p>
 <pre>
