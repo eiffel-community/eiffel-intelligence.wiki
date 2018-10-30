@@ -405,8 +405,7 @@ And here is the resulting aggregated object.
 
 <h4>Updating an array in JSON objects where the a field is pointing to Eiffel message id</h4>
 
-<p>Lets consider that on receiving EiffelTestCaseStartedEvent message we need to update the array object, which has
-    in the <code>"TEST_CASE_EXECUTION"</code> link type id, that
+<p>Lets consider that upon receiving an EiffelTestCaseStartedEvent message we need to update the array object, which in the key <code>"TEST_CASE_EXECUTION"</code> has an id that
     matches the aggregated object and the data in that JSON object needs to be updated. As a result of applying the
     rule,
     the key <code>ongoing</code> in the aggregated
