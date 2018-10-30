@@ -153,10 +153,10 @@
 <p>Lets consider that an aggregated object should be created upon receiving the EiffelArtifactCreated event, and it
     should
     form the aggregated object
-    from the received event. The aggregated object should contain the fields "id", "artifactId", and "temp", where "id"
+    from the received event. The aggregated object should contain the keys "id", "artifactId", and "temp", where "id"
     will be
     extracted from the received
-    event field "id", artifactId will be extracted from the event GAV and temp will be set to true.</p>
+    event key "id", artifactId will be extracted from the event GAV and temp will be set to true.</p>
 <details>
     <summary>EiffelArtifactCreatedEvent example, click to unfold</summary>
     <pre>
@@ -260,14 +260,14 @@ And here is the resulting aggregated object.
    "MergeResolverRules":"[ {NONEPATH:NONE}, {confidenceLevels: [{ eventId: meta.id }]} ]"
 }</pre>
 <p>When receiving an EiffelConfidenceLevelModifiedEvent message the aggregated object <code>"id"</code> is located in
-    <code>links</code>
-    object where
-    array is located. Each element of the array is valid JSON object. There are key-value pairs in this array, and in
+    the <code>links</code>
+    object where the
+    array is located. Each element of the array is a valid JSON object. There are key-value pairs in this array, and in
     one
     of those there should be a key called
-    <code>"type"</code> with value
+    <code>"type"</code> with the value
     <code>"SUBJECT"</code> and we need to extract the value of <code>"target"</code> which will be our id for
-    aggregated object.
+    the aggregated object.
     The identifier described is placed in <code>"IdentifyRules":"links | [?type=='SUBJECT'].target"</code>.
     At this point we know the needed aggregated object id and now we need to specify the desired location for the
     confidence level information.
