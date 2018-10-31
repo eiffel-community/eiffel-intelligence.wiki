@@ -49,7 +49,7 @@
     object. This means that if you want to create your aggregated object from 3 event types and then all other event
     types are ignored. Each rule might contain some of the keys listed below:</p>
 <ul>
-    <li><code>"TemplateName"</code> - used for specifying a template group, any string you like to name your template</li>
+    <li><code>"TemplateName"</code> - Used for specifying a template group, any string you like to name your template</li>
     <li><code>"Type"</code> - Eiffel event <a href="https://github.com/Ericsson/eiffel/tree/master/eiffel-vocabulary">type</a>,
         which will be used to find the matching template while creating the aggregated object.
         Example: <code>"EiffelConfidenceLevelModifiedEvent"</code>
