@@ -21,7 +21,7 @@ Example subscriptions
 [
   {
     "subscriptionName": "Subscription_Test",
-    "userName": "ABC",
+    "ldapUserName": "ABC",
     "created": "2018-08-13",
     "repeat": false,
     "notificationMeta": "http://127.0.0.1:3000/ei/test_subscription_rest",
@@ -95,7 +95,7 @@ Example subscriptions
       }
     ],
     "subscriptionName": "artifactRequirementSubscription",
-    "userName": "ABC"
+    "ldapUserName": "ABC"
   }
 
 ```
