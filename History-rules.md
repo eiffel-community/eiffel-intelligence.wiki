@@ -252,7 +252,7 @@ You can see that this latest _internalComposition_ section was added to the late
 We move further down the tree and will aggregate **EiffelSourceChangeSubmittedEvent** and after applying its **HistoryExtractionRule** we get 
 
 ```
-{"SCSEventId":"3ce9df6e-cd45-4320-ae66-945f038caa1b","svnIdentifier":null,"submitter":{"name":"Jane Doe","email":"jane.doe@company.com"}}
+{"SCSEventId":"3ce9df6e-cd45-4320-ae66-945f038caa1b","gitIdentifier":null,"submitter":{"name":"Jane Doe","email":"jane.doe@company.com"}}
 ```
 
 with relative path for merge
@@ -309,7 +309,7 @@ and the aggregated object will now look like:
                                     "email":"jane.doe@company.com"
                                  },
                                  "SCSEventId":"3ce9df6e-cd45-4320-ae66-945f038caa1b",
-                                 "svnIdentifier":null
+                                 "gitIdentifier":null
                               }
                            ],
                            "name":"Other composition",
@@ -407,7 +407,7 @@ and the aggregated object will now look like:
                                     "email":"jane.doe@company.com"
                                  },
                                  "SCSEventId":"3ce9df6e-cd45-4320-ae66-945f038caa1b",
-                                 "svnIdentifier":null,
+                                 "gitIdentifier":null,
                                  // sourceCreations is the new addition
                                  "sourceCreations":[
                                     {
@@ -521,7 +521,7 @@ which gives us the following aggregated object:
                                     "email":"jane.doe@company.com"
                                  },
                                  "SCSEventId":"3ce9df6e-cd45-4320-ae66-945f038caa1b",
-                                 "svnIdentifier":null,
+                                 "gitIdentifier":null,
                                  "sourceCreations":[
                                     {
                                        "SCCEventId":"ac085e24-ac4c-41be-912d-08c7afd32285",
@@ -648,7 +648,7 @@ This results in following aggregated object:
                                     "email":"jane.doe@company.com"
                                  },
                                  "SCSEventId":"3ce9df6e-cd45-4320-ae66-945f038caa1b",
-                                 "svnIdentifier":null,
+                                 "gitIdentifier":null,
                                  "sourceCreations":[
                                     {
                                        "SCCEventId":"ac085e24-ac4c-41be-912d-08c7afd32285",
@@ -786,7 +786,7 @@ The final aggregated object is now:
                                     "email":"jane.doe@company.com"
                                  },
                                  "SCSEventId":"3ce9df6e-cd45-4320-ae66-945f038caa1b",
-                                 "svnIdentifier":null,
+                                 "gitIdentifier":null,
                                  "sourceCreations":[
                                     {
                                        "SCCEventId":"ac085e24-ac4c-41be-912d-08c7afd32285",
