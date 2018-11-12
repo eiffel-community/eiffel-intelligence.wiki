@@ -7,7 +7,7 @@ Eiffel intelligence is Spring microservice distributed in a war file. To start t
 
     https://jitpack.io/com/github/Ericsson/eiffel-intelligence/<version>/eiffel-intelligence-<version>.war
 
-I you want to test the latest code in github clone the project and compile it with:
+If you want to test the latest code in github clone the project and compile it with:
 
     mvn clean install
 
