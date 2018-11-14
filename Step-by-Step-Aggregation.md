@@ -57,6 +57,6 @@ Suppose, we publish an “EiffelArtifactCreatedEvent” (given below) on the mes
 			"groupId": "com.mycompany.myproduct"
 		}
 	}
-}
+   }
 
 
