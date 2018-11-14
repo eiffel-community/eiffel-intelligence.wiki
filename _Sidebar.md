@@ -33,5 +33,5 @@ Menu
 
 [**Step by Step Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/Step-By-Step-Aggregation)
 
-[**Step by Step Subscription Notification**](https://github.com/Ericsson/eiffel-intelligence/wiki/StepByStepSubscriptionNotification)
+[**Step by Step Subscription Notification**](https://github.com/eiffel-community/eiffel-intelligence/wiki/Step-by-Step-Subscription-Notification)
 
