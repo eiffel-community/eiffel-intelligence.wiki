@@ -85,5 +85,12 @@ When this message is received at EI, processing begins for possible aggregation 
 	"ProcessFunction": null
     }
 
+If no event-linked aggregated object is found, then next step is to check whether the given event is a “start event”. It should be clear that, term “start event” means that the event might be starting a new flow and therefore, a new aggregated object may be created out of this. If the current event is not a “start event” then it is stored in the database. The name of the collection is configured in the application.properties file as “waitlist.collection.name”. The event is stored so that if an aggregated object is created later with links to this specific event then it can be merged with that object. The event storage life time is set in the properties file as “waitlist.collection.ttlValue”.
+
+Otherwise, If the event is a start event (as is the current event) then the next step is information extraction from the event and adding into the aggregated object. It should be noted that this event has no links to any aggregated object but as it is a start event so a new aggregated object is created by extracting information from this event.
+
+**Information Extraction from an Event:** In this step, information from a given event is extracted. This information will then be added into a relevant aggregated object. This is what the term aggregation comes from. What information is extracted from a given event is encoded in the extraction rules. Extraction rules are represented in the rules object with a key named “ExtractionRules”. For example, for the current event and rule object, following information will be extracted:
+
+
 
 
