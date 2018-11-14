@@ -34,5 +34,4 @@ More detail about subscription and its fields can be found [here](https://github
 		}
 	],
 	"subscriptionName": "Subscription_Test",
-	"userName": "ABC"
-   }
+	"userName": "ABC" }
