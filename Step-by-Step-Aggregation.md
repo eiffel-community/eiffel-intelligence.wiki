@@ -60,7 +60,7 @@ Suppose, we publish an “EiffelArtifactCreatedEvent” (given below) on the mes
     }
 
 
-When this message is received at EI, processing begins for possible aggregation and notification. In the next step rules object for the message is extracted. The rules object is a set of rules in JSON format that helps extract required information from an event by using JMESPath API (for more information about the EI rules follow this link). From the rules object, “IdentyfyRules” is extracted which is a JMESPath identifier of ids and will be used to search for all existing aggregated objects linked to the event under process. Here it should be noted that rules object path is configured in the application.properties file as “rules.path”.
+When this message is received at EI, processing begins for possible aggregation and notification. In the next step rules object for the message is extracted. The rules object is a set of rules in JSON format that helps extract required information from an event by using JMESPath API (for more information about the EI rules follow this [link](https://github.com/eiffel-community/eiffel-intelligence/wiki/Rules)). From the rules object, “IdentyfyRules” is extracted which is a JMESPath identifier of ids and will be used to search for all existing aggregated objects linked to the event under process. Here it should be noted that rules object path is configured in the application.properties file as “rules.path”.
 
 **Rule object extracted from the event under consideration:**
 
