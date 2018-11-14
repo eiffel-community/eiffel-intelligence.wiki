@@ -61,3 +61,29 @@ Suppose, we publish an “EiffelArtifactCreatedEvent” (given below) on the mes
 
 
 When this message is received at EI, processing begins for possible aggregation and notification. First step is to extract the message body from the incoming message/event.  In the next step rules object for the message is extracted. The rules object is a set of rules in JSON format that helps extract required information from an event by using JMESPath API (for more information about the EI rules follow this link). From the rules object, “IdentyfyRules” is extracted which is a JMESPath identifier of ids and will be used to search for all existing aggregated objects linked to the event under process. Here it should be noted that rules object path is configured in the application.properties file as “rules.path”.
+
+**Rule object extracted from the event under consideration:**
+
+    {
+	"TemplateName": "ARTIFACT_1",
+	"Type": "EiffelArtifactCreatedEvent",
+	"TypeRule": "meta.type",
+	"IdRule": "meta.id",
+	"StartEvent": "YES",
+	"IdentifyRules": "[meta.id]",
+	"MatchIdRules": {
+		"_id": "%IdentifyRules_objid%"
+	},
+	"ExtractionRules": "{ id : meta.id, type : meta.type, time : meta.time, gav : data.gav, fileInformation : data.fileInformation, buildCommand : data.buildCommand }",
+	"DownstreamIdentifyRules": "links | [?type=='COMPOSITION'].target",
+	"DownstreamMergeRules": "{\"externalComposition\":{\"eventId\":%IdentifyRules%}}",
+	"DownstreamExtractionRules": "{artifacts: [{id : meta.id}]}",
+	"HistoryIdentifyRules": "links | [?type=='COMPOSITION'].target",
+	"HistoryExtractionRules": "{id : meta.id, gav : data.gav, fileInformation : data.fileInformation}",
+	"HistoryPathRules": "{artifacts: [{id: meta.id}]}",
+	"ProcessRules": null,
+	"ProcessFunction": null
+    }
+
+
+
