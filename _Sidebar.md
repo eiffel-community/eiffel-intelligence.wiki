@@ -30,4 +30,6 @@ Menu
 2. [**Email notification**](https://github.com/Ericsson/eiffel-intelligence/wiki/Email-notification)
 
 [**Known limitations**](https://github.com/Ericsson/eiffel-intelligence/wiki/Known-limitations)
+[**Step-by-Step Aggregation**](https://github.com/Ericsson/eiffel-intelligence/wiki/StepByStepAggregation)
+[**Step-by-Step Subscription Notification**](https://github.com/Ericsson/eiffel-intelligence/wiki/StepByStepSubscriptionNotification)
 
