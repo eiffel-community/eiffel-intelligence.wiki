@@ -70,5 +70,4 @@ In this subscription, two requirements are given, where each requirement in turn
 		}
 	],
 	"subscriptionName": "Subscription_Test",
-	"userName": "ABC"
-   }
+	"userName": "ABC" }
