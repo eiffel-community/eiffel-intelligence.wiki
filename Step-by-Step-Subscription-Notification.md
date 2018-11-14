@@ -35,3 +35,5 @@ More detail about subscription and its fields can be found [here](https://github
 	],
 	"subscriptionName": "Subscription_Test",
 	"userName": "ABC" }
+
+In this subscription, two requirements are given, where each requirement in turn contains two conditions. As per subscription logic, when all the conditions in any one of the given requirements are met in an aggregated object then the subscription is triggered. Triggering means that the subscriber will be notified with the chosen notification method. It should be noted that conditions are given as JMESPath rule. Let us suppose that an aggregated object, as shown in below, is created:
