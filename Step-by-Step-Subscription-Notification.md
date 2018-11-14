@@ -78,3 +78,39 @@ If the notification message sending fails, then a fixed number of attempts are m
 If the “notificationType” of the subscription is “MAIL” then the notification message is sent to the email(s) addresses specified in the “notificationMeta” field. If more than one email address is written, it should be written as a comma separated string. Currently, the subject for email notification is not configurable for individual subscriptions. It is the same for all email notifications and configured in the property file as “email.subject”.
 
 **Miss notification in the miss notification database with TTL value:**
+
+    {
+	"subscriptionName": "Subscription_1",
+	"notificationMeta": "http://127.0.0.1:3000/ei/test_subscription_rest",
+	"Time": {
+		"$date": "2018-11-10T20:21:56.000Z"
+	},
+	"AggregatedObject": {
+		"fileInformation": [{
+			"extension": "jar",
+			"classifier": ""
+		}],
+		"buildCommand": null,
+		"testCaseExecutions": [{
+			"testCaseFinishEventId": "11109351-41e0-474a-bc1c-f6e81e58a1c9",
+			"testCaseStartedTime": 1481875925916,
+			"testCaseStartedEventId": "cb9d64b0-a6e9-4419-8b5d-a650c27c59ca",
+			"testCaseFinishedTime": 1481875935919,
+			"testCase": {
+				"conclusion": "SUCCESSFUL",
+				"verdict": "PASSED",
+				"tracker": "My Other Test Management System",
+				"id": "TC5",
+				"uri": "https://other-tm.company.com/testCase/TC5"
+			}
+		}],
+		"id": "6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
+		"time": 1481875891763,
+		"type": "ARTIFACT_1",
+		"gav": {
+			"groupId": "com.mycompany.myproduct",
+			"artifactId": "sub-system",
+			"version": "1.1.0"
+		}
+	}
+    }
