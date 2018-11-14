@@ -38,36 +38,31 @@ More detail about subscription and its fields can be found [here](https://github
 
 In this subscription, two requirements are given, where each requirement in turn contains two conditions. As per subscription logic, when all the conditions in any one of the given requirements are met in an aggregated object then the subscription is triggered. Triggering means that the subscriber will be notified with the chosen notification method. It should be noted that conditions are given as JMESPath rule. Let us suppose that an aggregated object, as shown in below, is created:
  
-    {
-	"created": "2017-07-26",
-	"notificationMeta": "http://127.0.0.1:3000/ei/test_subscription_rest",
-	"notificationType": "REST_POST",
-	"restPostBodyMediaType": "application/x-www-form-urlencoded",
-	"notificationMessageKeyValues": [{
-		"formkey": "e",
-		"formvalue": "{parameter: [{ name: 'jsonparams', value : to_string(@) }, { name: 'runpipeline', value : 'mybuildstep' }]}"
+   {
+	"fileInformation": [{
+		"extension": "jar",
+		"classifier": ""
 	}],
-	"repeat": false,
-	"requirements": [{
-			"conditions": [{
-					"jmespath": "gav.groupId=='com.mycompany.myproduct'"
-				},
-				{
-					"jmespath": "testCaseExecutions[?testCase.conclusion == 'SUCCESSFUL' && testCase.id=='TC5']"
-				}
-			],
-			"type": "ARTIFACT_1"
-		},
-		{
-			"conditions": [{
-					"jmespath": "gav.groupId=='com.mycompany.myproduct'"
-				},
-				{
-					"jmespath": "testCaseExecutions[?testCaseStartedEventId == '13af4a14-f951-4346-a1ba-624c79f10e98']"
-				}
-			],
-			"type": "ARTIFACT_1"
+	"buildCommand": null,
+	"testCaseExecutions": [{
+		"testCaseFinishEventId": "11109351-41e0-474a-bc1c-f6e81e58a1c9",
+		"testCaseStartedTime": 1481875925916,
+		"testCaseStartedEventId": "cb9d64b0-a6e9-4419-8b5d-a650c27c59ca",
+		"testCaseFinishedTime": 1481875935919,
+		"testCase": {
+			"conclusion": "SUCCESSFUL",
+			"verdict": "PASSED",
+			"tracker": "My Other Test Management System",
+			"id": "TC5",
+			"uri": "https://other-tm.company.com/testCase/TC5"
 		}
-	],
-	"subscriptionName": "Subscription_Test",
-	"userName": "ABC" }
+	}],
+	"id": "6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43",
+	"time": 1481875891763,
+	"type": "ARTIFACT_1",
+	"gav": {
+		"groupId": "com.mycompany.myproduct",
+		"artifactId": "sub-system",
+		"version": "1.1.0"
+	}
+   }
