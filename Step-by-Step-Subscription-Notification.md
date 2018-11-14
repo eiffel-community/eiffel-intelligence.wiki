@@ -2,7 +2,7 @@ Whenever an aggregated object is created or modified, it is evaluated against al
 Suppose a subscription is created (as shown below) by a user and then that is stored in the subscription database.
 More detail about subscription and its fields can be found [here](https://github.com/eiffel-community/eiffel-intelligence/wiki/Subscription-API) and [here](https://github.com/eiffel-community/eiffel-intelligence-frontend/wiki/Add-Subscription).
 
-           {
+    {
     "created": "2017-07-26",
     "notificationMeta": "http://127.0.0.1:3000/ei/test_subscription_rest",
     "notificationType": "REST_POST",
@@ -40,6 +40,6 @@ More detail about subscription and its fields can be found [here](https://github
     ],
     "subscriptionName": "Subscription_Test",
     "userName": "ABC"
-  }
+   }
 
    
