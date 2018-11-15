@@ -35,6 +35,7 @@ Menu
 [**Step by Step Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/Step-By-Step-Aggregation)
 
 1. [**ArtifactCreatedEvent Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/ArtifactCreatedEvent-aggregation)
+2. [**EiffelTestCaseTriggeredEvent Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/EiffelTestCaseTriggeredEvent-Aggregation)
 
 [**Step by Step Subscription Notification**](https://github.com/eiffel-community/eiffel-intelligence/wiki/Step-by-Step-Subscription-Notification)
 
