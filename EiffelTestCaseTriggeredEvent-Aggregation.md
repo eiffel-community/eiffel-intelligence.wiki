@@ -1,4 +1,4 @@
-When the start event **ArtifactCreatedEvent** has been aggregated we assume that it has triggered a test case and an **EiffelTestCaseTriggeredEvent** is **_received_** and it looks like below.
+When the start event **ArtifactCreatedEvent** has been aggregated we assume that it has triggered a test case and an **EiffelTestCaseTriggeredEvent** is **_received_** that looks like below.
 
 ```javascript
 {
