@@ -62,3 +62,4 @@ The next step is to fetch the rules for this event and they are:
 }
 ```
 
+Having the rules we need to check if content from this event can be appended to an aggre
