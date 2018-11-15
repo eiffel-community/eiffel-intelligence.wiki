@@ -32,6 +32,7 @@ Menu
 [**Known limitations**](https://github.com/Ericsson/eiffel-intelligence/wiki/Known-limitations)
 
 [**Step by Step Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/Step-By-Step-Aggregation)
+1.[**Step by Step Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/ArtifactCreatedEvent-aggregation)
 
 [**Step by Step Subscription Notification**](https://github.com/eiffel-community/eiffel-intelligence/wiki/Step-by-Step-Subscription-Notification)
 
