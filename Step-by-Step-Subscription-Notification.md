@@ -72,7 +72,7 @@ For this, “notificationType” and "notificationType" field values are extract
 
 **Notification Message:**
     
-    {
+    {=[{
 	"fileInformation": [{
 		"extension": "jar",
 		"classifier": ""
@@ -99,7 +99,7 @@ For this, “notificationType” and "notificationType" field values are extract
 		"artifactId": "sub-system",
 		"version": "1.1.0"
 	}
-    }
+    }}]}
 
 If the notification message sending fails, then a fixed number of attempts are made to resend successfully. The number of attempts are specified in the property file as “notification.failAttempt”. If message sending attempts fails for the specified number of time, then a missed notification is prepared and stored in database. The name of the database is specified in the property file as “missedNotificationDataBaseName” and collection name as “missedNotificationCollectionName”. The message is stored in the database for a certain duration before being deleted. This time can be configured in the property file as “notification.ttl.value”.
 
