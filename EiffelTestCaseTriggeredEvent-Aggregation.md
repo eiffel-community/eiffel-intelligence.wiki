@@ -1,1 +1,42 @@
-Aggregation
+When the start event ArtifactCreatedEvent has been aggregated we assume that it has triggered a test case and an EiffelTestCaseTriggeredEvent is received and it looks like below.
+
+```javascript
+{
+   "data":{
+      "customData":[
+         {
+            "key":"name",
+            "value":"TCT7"
+         },
+         {
+            "key":"iteration",
+            "value":1
+         }
+      ],
+      "testCase":{
+         "id":"TC5",
+         "uri":"https://other-tm.company.com/testCase/TC5",
+         "tracker":"My Other Test Management System"
+      }
+   },
+   "meta":{
+      "type":"EiffelTestCaseTriggeredEvent",
+      "source":{
+         "domainId":"example.domain"
+      },
+      "version":"1.0.0",
+      "id":"6d3df0e0-404d-46ee-ab4f-3118457148f4",
+      "time":1490777327230
+   },
+   "links":[
+      {
+         "type":"CONTEXT",
+         "target":"bebdb0b7-f59e-4b77-ba8e-3912593d0153"
+      },
+      {
+         "type":"IUT",
+         "target":"6acc3c87-75e0-4b6d-88f5-b1a5d4e62b43"
+      }
+   ]
+}
+```
