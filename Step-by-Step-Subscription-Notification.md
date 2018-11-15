@@ -37,6 +37,7 @@ More detail about subscription and its fields can be found [here](https://github
 	"userName": "ABC" }
 
 In this subscription, two requirements are given, where each requirement in turn contains two conditions. As per subscription logic, when all the conditions in any one of the given requirements are met in an aggregated object then the subscription is triggered. Triggering means that the subscriber will be notified with the chosen notification method. It should be noted that conditions are given as JMESPath rule. Let us suppose that an aggregated object, as shown in below, is created: 
+
        {
 	"fileInformation": [{
 		"extension": "jar",
@@ -64,7 +65,7 @@ In this subscription, two requirements are given, where each requirement in turn
 		"artifactId": "sub-system",
 		"version": "1.1.0"
 	}
-        }
+       }
 
 When this aggregated object is evaluated against the subscriptions stored in database, then it fulfils our subscription criteria. It can be seen that both conditions of the first requirement are satisfied by the aggregated object. More specifically, in the first condition, JMESPath rule is looking for the gav.groupId=='com.mycompany.myproduct' and in the second condition it looks for testCaseExecutions.testCase.conclusion == 'SUCCESSFUL' and testCase.id=='TC5'. Both strings can be found in the aggregated object JSON. Consequently, the process is started to send notification to specified subscriber.
 For this, “notificationType” and "notificationType" field values are extracted from the subscription. In this case the notification need to be send as “REST POST” at the url "http://127.0.0.1:3000/ei/test_subscription_rest". Notification message is prepared as key value pairs. For this case the notification message body look like this:
