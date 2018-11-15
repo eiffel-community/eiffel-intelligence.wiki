@@ -72,7 +72,7 @@ For this, “notificationType” and "notificationType" field values are extract
 
 **Notification Message:**
 
-    {
+   {
   "fileInformation": [
     {
       "extension": "jar",
