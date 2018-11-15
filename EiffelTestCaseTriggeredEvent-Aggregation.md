@@ -40,3 +40,25 @@ When the start event **ArtifactCreatedEvent** has been aggregated we assume that
    ]
 }
 ```
+
+The next step is to fetch the rules for this event and they are:
+
+```javascript
+{
+    "TemplateName":"ARTIFACT_1",
+    "Type":"EiffelTestCaseTriggeredEvent",
+    "TypeRule": "meta.type",
+    "IdRule": "meta.id",
+    "StartEvent": "NO",
+    "IdentifyRules" : "links | [?type=='IUT'].target",
+    "MatchIdRules": {"_id": "%IdentifyRules_objid%"},
+    "ExtractionRules" : "{ testCaseTriggeredEventId:meta.id, testCaseTriggeredTime:meta.time, outcome:data.testCase }",
+    "MergeResolverRules": "[ {NONEPATH:NONE}, {testCaseExecutions: [{ testCaseTriggeredEventId: meta.id }]} ]",
+    "ArrayOptions": "",
+    "HistoryIdentifyRules": "",
+    "HistoryExtractionRules": "",
+    "ProcessRules":null,
+    "ProcessFunction" : null
+}
+```
+
