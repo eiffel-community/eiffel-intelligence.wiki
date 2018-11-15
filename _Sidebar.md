@@ -26,12 +26,14 @@ Menu
 [**Test Rules User Guide**](https://github.com/Ericsson/eiffel-intelligence/wiki/TestRulesUserGuide)
 
 [**Subscriptions**](https://github.com/Ericsson/eiffel-intelligence/wiki/Subscriptions)
+
 1. [**REST POST notification**](https://github.com/Ericsson/eiffel-intelligence/wiki/REST-POST-notification)
 2. [**Email notification**](https://github.com/Ericsson/eiffel-intelligence/wiki/Email-notification)
 
 [**Known limitations**](https://github.com/Ericsson/eiffel-intelligence/wiki/Known-limitations)
 
 [**Step by Step Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/Step-By-Step-Aggregation)
+
 1.[**Step by Step Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/ArtifactCreatedEvent-aggregation)
 
 [**Step by Step Subscription Notification**](https://github.com/eiffel-community/eiffel-intelligence/wiki/Step-by-Step-Subscription-Notification)
