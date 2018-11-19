@@ -2,7 +2,7 @@
 
 **HistoryExtractionRules** - JSON object of JMESPath identifier(s) which will create or modify the existing data in aggregated object for internal composition, same as "ExtractionRules".
 
-**HistoryPathRules** - JMESPath identifier of the place where to insert the JSON object from "HistoryExtractionRules" in aggregated object, same as "MergeResolverRules" but it is relative to its position in the tree path returned from ER. The path for merging history data will get as long as the deep in the tree where your historical event exists.
+**HistoryPathRules** - JMESPath identifier of the place where to insert the JSON object from "HistoryExtractionRules" in aggregated object, same as "MergeResolverRules" but it is relative to its position in the tree path returned from ER. The path for merging history data will get as long as the depth of the tree where your historical event exists.
 
 A step by step example will be presented using [artifact aggregation rules](https://github.com/Ericsson/eiffel-intelligence/blob/master/src/main/resources/ArtifactRules_new.json).
 
