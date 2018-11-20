@@ -131,9 +131,9 @@ Next the merge rules template is:
 
     [{NONEPATH:NONE}, {testCaseExecutions: [{ testCaseTriggeredEventId: links | [?type=='TEST_CASE_EXECUTION'] | [0].target }] }] 
 
-Using JMESPath, merge rules are created: 
+Merge rules are created using JMESPath: 
 
-[{"NONEPATH":null},{"testCaseExecutions":[{"testCaseTriggeredEventId":"6d3df0e0-404d-46ee-ab4f-3118457148f4"}]}] 
+    [{"NONEPATH":null},{"testCaseExecutions":[{"testCaseTriggeredEventId":"6d3df0e0-404d-46ee-ab4f-3118457148f4"}]}] 
 
   
 
