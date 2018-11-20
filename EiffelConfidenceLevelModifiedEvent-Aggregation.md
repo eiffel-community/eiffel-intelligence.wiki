@@ -7,7 +7,7 @@ Suppose an EiffelConfidenceLevelModifiedEvent is received:
         { 
           ```diff
           + "target": "40df7fc4-0c40-40a3-a349-9f6da0ba81c5", 
-          ```diff
+          ```
           "type": "CAUSE" 
         }, 
         { 
