@@ -797,20 +797,20 @@ And the result object will be:
             } 
           ] 
         }, 
-        **"confidenceLevels": [ **
-          **{ **
-            **"eventId": "f37d59a3-069e-4f4c-8cc5-a52e73501a76", **
-            **"name": "performance", **
-            **"time": 1481875988767, **
-            **"value": "SUCCESS" **
-          **}, **
-          **{ **
-            **"eventId": "f37d59a3-069e-4f4c-8cc5-a52e73501a75", **
-            **"name": "readyForDelivery", **
-            **"time": 1481875944272, **
-            **"value": "SUCCESS" **
-          **} **
-        **]**, 
+        "confidenceLevels": [ 
+          { 
+            "eventId": "f37d59a3-069e-4f4c-8cc5-a52e73501a76", 
+            "name": "performance", 
+            "time": 1481875988767, 
+            "value": "SUCCESS" 
+          }, 
+          { 
+            "eventId": "f37d59a3-069e-4f4c-8cc5-a52e73501a75", 
+            "name": "readyForDelivery", 
+            "time": 1481875944272, 
+            "value": "SUCCESS" 
+          } 
+        ], 
         "testCaseExecutions": [ 
           { 
             "testCaseTriggeredTime": 1490777357289, 
