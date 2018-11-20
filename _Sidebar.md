@@ -33,6 +33,6 @@ Menu
 2. [**EiffelTestCaseTriggeredEvent Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/EiffelTestCaseTriggeredEvent-Aggregation)
 3. [**EiffleTestCaseStartedEvent Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/EiffleTestCaseStartedEvent-aggregation)
 4. [**EiffelArtifactPublishedEvent Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/EiffelArtifactPublishedEvent-Aggregation)
-
+5. [**EiffelConfidenceLevelModifiedEvent Aggregation**](https://github.com/eiffel-community/eiffel-intelligence/wiki/EiffelConfidenceLevelModifiedEvent-Aggregation)
 [**Step by Step Subscription Notification**](https://github.com/eiffel-community/eiffel-intelligence/wiki/Step-by-Step-Subscription-Notification)
 
