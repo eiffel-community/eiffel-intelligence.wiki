@@ -1,6 +1,4 @@
-EiffelConfidenceLevelModifiedEvent 
-
-1) f37d59a3-069e-4f4c-8cc5-a52e73501a76 
+### 1) f37d59a3-069e-4f4c-8cc5-a52e73501a76 
 
 Suppose an EiffelConfidenceLevelModifiedEvent is received: 
 
@@ -407,7 +405,7 @@ And the result object will be:
       } 
     } 
 
-2) f37d59a3-069e-4f4c-8cc5-a52e73501a75 
+### 2) f37d59a3-069e-4f4c-8cc5-a52e73501a75 
 
 Then a new EiffelConfidenceLevelModifiedEvent arrives: 
 
