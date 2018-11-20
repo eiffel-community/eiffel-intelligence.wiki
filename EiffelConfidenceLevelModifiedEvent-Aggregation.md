@@ -5,9 +5,7 @@ Suppose an EiffelConfidenceLevelModifiedEvent is received:
     { 
       "links": [ 
         { 
-```json
           "target": "40df7fc4-0c40-40a3-a349-9f6da0ba81c5", 
-```
           "type": "CAUSE" 
         }, 
         { 
