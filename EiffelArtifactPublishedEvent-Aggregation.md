@@ -1,5 +1,3 @@
-Eiffel Artifact Published Event 
-
 Consider an artifact has been published and EiffelTestCaseStarted event is generated as follow: 
 
     {   
