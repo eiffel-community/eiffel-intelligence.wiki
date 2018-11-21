@@ -1,0 +1,1 @@
+EiffleTestCaseFinishedEvent-aggregation
