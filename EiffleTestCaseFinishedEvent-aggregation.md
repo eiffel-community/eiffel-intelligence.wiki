@@ -1,5 +1,6 @@
 Eiffel Test Case Finished Event 
 Suppose that and artifact has been build, published and uploaded and all tests in a test case has finished and as a result an EiffleTestCaseFinished event is received as follow: 
+`
 {
    "links":[
       {
@@ -32,7 +33,7 @@ Suppose that and artifact has been build, published and uploaded and all tests i
          }
       ]
    }
-}
+}`
 The next step is to fetch the rules for this event and they are: 
 {
    "TemplateName":"ARTIFACT_1",
