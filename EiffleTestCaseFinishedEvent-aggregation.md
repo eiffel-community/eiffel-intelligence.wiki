@@ -1,39 +1,38 @@
 Suppose that and artifact has been build, published and uploaded and all tests in a test case has finished and as a result an EiffleTestCaseFinished event is received as follow: 
 
-`
-{
-   "links":[
-      {
-         "target":"cb9d64b0-a6e9-4419-8b5d-a650c27c59ca",
-         "type":"TEST_CASE_EXECUTION"
-      }
-   ],
-   "meta":{
-      "id":"cb9d64b0-a6e9-4419-8b5d-a650c27c1111",
-      "source":{
-         "domainId":"example.domain"
-      },
-      "time":1481875935919,
-      "type":"EiffelTestCaseFinishedEvent",
-      "version":"1.0.0"
-   },
-   "data":{
-      "outcome":{
-         "verdict":"PASSED",
-         "conclusion":"SUCCESSFUL"
-      },
-      "customData":[
-         {
-            "value":"TCF5",
-            "key":"name"
+    {
+       "links":[
+          {
+             "target":"cb9d64b0-a6e9-4419-8b5d-a650c27c59ca",
+             "type":"TEST_CASE_EXECUTION"
+          }
+       ],
+       "meta":{
+          "id":"cb9d64b0-a6e9-4419-8b5d-a650c27c1111",
+          "source":{
+             "domainId":"example.domain"
+          },
+          "time":1481875935919,
+          "type":"EiffelTestCaseFinishedEvent",
+          "version":"1.0.0"
+       },
+       "data":{
+          "outcome":{
+             "verdict":"PASSED",
+             "conclusion":"SUCCESSFUL"
+          },
+          "customData":[
+             {
+                "value":"TCF5",
+                "key":"name"
          },
          {
             "value":1,
-            "key":"iteration"
-         }
-      ]
-   }
-}`
+                "key":"iteration"
+             }
+          ]
+       }
+    }
 
 The next step is to fetch the rules for this event and they are: 
 
