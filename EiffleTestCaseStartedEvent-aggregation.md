@@ -1,5 +1,3 @@
-# EiffelTestCaseStartedEvent 
-
 Suppose that the test has started and as a result an EiffleTestCaseStarted event is received as follow: 
 
     {   
