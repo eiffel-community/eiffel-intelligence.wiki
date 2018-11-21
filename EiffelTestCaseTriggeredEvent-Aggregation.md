@@ -1,5 +1,3 @@
-EfelTestCaseTriggeredEventdEvent 
-
 When the start event ArtifactCreatedEvent has been aggregated we assume that it has triggered a test case and an EiffelTestCaseTriggeredEvent is received that looks like below. 
 
     { 
