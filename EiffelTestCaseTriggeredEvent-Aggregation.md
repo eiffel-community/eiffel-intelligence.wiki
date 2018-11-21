@@ -130,7 +130,8 @@ The next step is to fetch the rules for the second event and they are:
     } 
      
 With help of identifyRule: 
-    links | [?type=='IUT'].target 
+
+    links | [?type=='IUT'].target
 
 the following object’s id is selected: 
 
